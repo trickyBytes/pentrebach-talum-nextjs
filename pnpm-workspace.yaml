@@ -1,0 +1,5 @@
+# Dependency install scripts that pnpm (v10+) asks about. Both packages ship
+# prebuilt binaries for our platforms, so their scripts aren't needed.
+allowBuilds:
+  '@parcel/watcher': false # via sass (file watching)
+  unrs-resolver: false # via eslint-config-next / eslint-plugin-import
