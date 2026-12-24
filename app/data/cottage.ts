@@ -15,6 +15,8 @@ export type Cottage = {
   /** Short paragraph under the sleeping list in the "Room by room" section. */
   layoutNote: string;
   amenities: { group: string; items: string[] }[];
+  /** Homepage "Cottages available" card: a short caps line and the rooms, one per line. */
+  card: { eyebrow: string; rooms: string[] };
 };
 
 export const ICONS = {

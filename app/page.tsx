@@ -1,3 +1,5 @@
+import CottagesAvailable from './components/CottagesAvailable';
+
 export default function Home() {
     return (
         <>
@@ -49,7 +51,7 @@ export default function Home() {
                             <h3 className="intro__item-title">Our Properties</h3>
                             <p>All our guests can enjoy truly spectacular sunsets from our patios as well as from window seats and conservatories. If you&apos;re lucky you might even spot a pod of dolphins swimming past on their way to the beautiful Mawddach Estuary.</p>
                             <div className="intro__item-cta">
-                                <a href="/popty" className="intro__button">learn more</a>
+                                <a href="#cottages" className="intro__button">learn more</a>
                             </div>
                         </div>
                         <div className="intro__item">
@@ -63,6 +65,8 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+
+            <CottagesAvailable />
 
             <section className="location">
                 <div className="location__wrapper">

@@ -29,6 +29,7 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 7. Reviews
 8. Logos ("As seen on")
 9. Location (distance cards) ✅
+- Added (not on the Webflow site): **Cottages available** between Intro and Location ✅ → `app/components/CottagesAvailable.tsx`, `styles/_cottages.scss`, after the template's "Units Available for Booking"; Intro "Our Properties" → `#cottages`
 10. Footer ✅
 
 ---
@@ -88,7 +89,7 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 - Room vignettes from the right-hand plans in `public/floor_plan.png`: `app/experiments/popty-svg/llaethdy.tsx` (plan, furniture from the photos, `LLAETHDY_ROOMS`)
 - [ ] Owners to check the drafted copy, captions and amenities
 - [ ] No whole-house drawing yet: the footprint isn't a rectangle (conservatory bay to the north, bathroom out to the south) and the first floor only covers the west part; `RoomLayer` needs floor outlines first
-- [ ] Not linked from anywhere on the site yet
+- Linked from the homepage "Cottages available" section
 
 The Webflow nav links to: `/about-us`, `/faq`, `/blog`, `/contact-us`.
 Template-only pages (style guide, licensing, changelog, instructions, 401/404) are not needed.
@@ -127,6 +128,8 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 ---
 
 ## Log
+- **2026-12-24** — Homepage "Cottages available" section (Popty + Llaethdy rows with room drawings).
+- **2026-12-24** — Committed the Llaethdy page (`7d84643`).
 - **2026-12-24** — Llaethdy page (`/llaethdy`) with room vignettes traced from the plan; cottage pages now share `CottagePage`.
 - **2026-12-24** — Committed the Popty page work (`7a197e0`).
 - **2026-12-24** — Site background changed from white to the template's off-white #f1f1ed (`$color-bg`).

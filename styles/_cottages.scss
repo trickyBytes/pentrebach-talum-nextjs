@@ -1,0 +1,239 @@
+// Homepage "Cottages available" list (app/components/CottagesAvailable.tsx),
+// after the template's "Units Available for Booking" section.
+.cottages {
+    grid-column: full-start / full-end;
+    padding: 10rem 0;
+    font-size: inherit;
+    scroll-margin-top: 8rem; // clear the fixed header when linked to
+
+    &__wrapper {
+        max-width: 99rem;
+        margin: 0 auto;
+        padding: 0 2.5rem;
+    }
+
+    &__heading {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 1rem;
+        text-align: center;
+        padding-bottom: 2rem;
+        margin-bottom: 4rem;
+        overflow: hidden;
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-weight: 400;
+        font-size: 4rem;
+        line-height: 4.2rem;
+        color: $color-secondary;
+    }
+
+    &__subtitle {
+        max-width: 41rem;
+        font-size: 1.6rem;
+        line-height: 2.5rem;
+    }
+
+    // Thin sage rule that slides in from the left as it scrolls into view
+    &__line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background-color: $color-bg-2;
+
+        &--top {
+            top: 0;
+            bottom: auto;
+        }
+
+        @supports (animation-timeline: view()) {
+            animation: cottages-line linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+    }
+
+    &__list {
+        display: grid;
+        gap: 4rem;
+        margin-bottom: 4rem;
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 4rem;
+
+        &--flip .cottages__drawing {
+            order: 2;
+        }
+
+        &--flip .cottages__text {
+            text-align: left;
+            justify-items: start;
+        }
+    }
+
+    &__drawing {
+        display: block;
+        transition: transform 0.3s;
+
+        svg {
+            display: block;
+            width: 100%;
+            max-width: 43rem;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        &:hover {
+            transform: translateY(-0.6rem);
+        }
+    }
+
+    &__text {
+        display: grid;
+        justify-items: end;
+        text-align: right;
+    }
+
+    &__name-box {
+        position: relative;
+        width: 100%;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+        overflow: hidden;
+    }
+
+    &__eyebrow {
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        line-height: 1.5rem;
+        text-transform: uppercase;
+    }
+
+    &__name {
+        font-family: $font-display;
+        font-weight: 400;
+        font-size: 4rem;
+        line-height: 4.4rem;
+        margin-top: 0.5rem;
+
+        a {
+            color: $color-secondary;
+            text-decoration: none;
+
+            &:hover {
+                color: $color-grey-dark-2;
+            }
+        }
+    }
+
+    &__rooms {
+        list-style: none;
+        font-family: $font-display;
+        font-size: 2.6rem;
+        line-height: 3.2rem;
+        color: $color-secondary;
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    &__price {
+        margin: 2rem 0 1.6rem;
+        font-size: 1.6rem;
+
+        span {
+            color: $color-grey-light-2;
+        }
+    }
+
+    &__button {
+        display: inline-block;
+        border: 1px solid #6e7a73;
+        border-radius: 19px;
+        padding: 1rem 3rem;
+        color: #6e7a73;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1.8rem;
+        transition: color 0.2s, background-color 0.2s;
+
+        &:hover {
+            color: $color-grey-light-1;
+            background-color: #6e7a73;
+        }
+    }
+
+    &__bottom {
+        position: relative;
+        padding-top: 1rem;
+        overflow: hidden;
+        font-family: $font-display;
+        font-size: 2rem;
+        line-height: 2.6rem;
+        color: $color-secondary;
+
+        a {
+            color: inherit;
+        }
+    }
+
+    @media (max-width: 991px) {
+        &__title,
+        &__name {
+            font-size: 3.6rem;
+            line-height: 4rem;
+        }
+
+        &__rooms {
+            font-size: 2.4rem;
+            line-height: 3rem;
+        }
+    }
+
+    @media (max-width: 767px) {
+        padding: 7rem 0;
+
+        &__row,
+        &__row--flip {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        &__row--flip .cottages__drawing {
+            order: 0;
+        }
+
+        &__text,
+        &__row--flip .cottages__text {
+            text-align: center;
+            justify-items: center;
+        }
+
+        &__drawing svg {
+            max-width: 34rem;
+        }
+    }
+}
+
+@keyframes cottages-line {
+    from {
+        transform: translateX(-101%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}

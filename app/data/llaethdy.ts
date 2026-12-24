@@ -52,6 +52,11 @@ export const llaethdy: Cottage = {
 
   layoutNote: 'Downstairs, the kitchen opens into the conservatory, with the bunk room and the bathroom off it. Upstairs is one big room with windows on two sides.',
 
+  card: {
+    eyebrow: 'Sleeps 4 · double and bunks',
+    rooms: ['Conservatory with sea views', 'Kitchen', 'Upstairs bedroom with sitting area', 'Bunk room', 'Bathroom with bath'],
+  },
+
   amenities: [
     {
       group: 'Living',

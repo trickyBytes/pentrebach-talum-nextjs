@@ -53,6 +53,11 @@ export const popty: Cottage = {
 
   layoutNote: 'Downstairs is one long sitting and dining room with the kitchen at the back. Upstairs, the three bedrooms and the bathroom open off the landing.',
 
+  card: {
+    eyebrow: 'Sleeps 6 · 3 bedrooms',
+    rooms: ['Sitting and dining room', 'Inglenook with a wood stove', 'Kitchen', 'Two double bedrooms', 'Bunk room', 'Bathroom with bath and shower'],
+  },
+
   amenities: [
     {
       group: 'Living',
