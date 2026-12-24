@@ -381,12 +381,23 @@ $property-bg: #f1f1ed;
 .property-book {
     @extend %property-section;
 
+    // Summary across the top, Smoobu's booking tool full width underneath
     &__inner {
         @extend %property-inner;
         display: grid;
-        grid-template-columns: 1fr 1.2fr;
-        gap: 6rem;
-        align-items: start;
+        gap: 4rem;
+    }
+
+    &__summary {
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        align-items: end;
+        gap: 0 6rem;
+
+        .property__eyebrow,
+        .property__title {
+            grid-column: 1 / -1;
+        }
     }
 
     &__price {
@@ -416,103 +427,47 @@ $property-bg: #f1f1ed;
     }
 
     &__help {
-        margin-top: 3rem;
-        padding-top: 2rem;
-        border-top: 1px solid $property-lines;
         font-size: 1.5rem;
         line-height: 2.4rem;
         color: $property-text;
+        max-width: 44rem;
+        justify-self: end;
 
         a {
             color: $color-grey-dark-1;
         }
     }
 
+    &__tool {
+        background-color: #fff;
+        padding: 2rem;
+    }
+
     @media (max-width: 767px) {
         padding: 6rem 0;
 
-        &__inner {
+        &__summary {
             grid-template-columns: 1fr;
-            gap: 4rem;
+            gap: 0.8rem;
+        }
+
+        &__help {
+            justify-self: start;
+            margin-top: 1.6rem;
+        }
+
+        &__tool {
+            padding: 1rem 0;
         }
     }
 }
 
-// ─── Booking form ─────────────────────────────────────────────────────────────
-.booking-form {
-    display: grid;
-    gap: 1.6rem;
-    background-color: $color-grey-light-1;
-    padding: 3.5rem 3rem;
+// Smoobu booking tool container (app/components/SmoobuBooking.tsx)
+.smoobu {
+    min-height: 16rem;
 
-    &__row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.6rem;
-    }
-
-    &__field {
-        display: grid;
-        gap: 0.5rem;
-    }
-
-    &__label {
-        font-size: 1.4rem;
-        font-weight: 700;
-        line-height: 2rem;
-        color: $color-grey-dark-1;
-    }
-
-    &__input {
-        font: inherit;
-        font-size: 1.5rem;
-        color: $color-grey-dark-1;
-        background-color: #fff;
-        border: 1px solid #c8cabe;
-        padding: 0.9rem 1.2rem;
-        transition: border-color 0.2s;
-
-        &:hover,
-        &:focus {
-            border-color: $color-bg-2;
-            outline: none;
-        }
-
-        &:focus-visible {
-            outline: 2px solid $color-bg-2;
-            outline-offset: 1px;
-        }
-
-        &--message {
-            resize: vertical;
-        }
-    }
-
-    &__submit {
-        @extend %property-pill;
-        border: 0;
-        cursor: pointer;
-        font-family: inherit;
-        background-color: $color-bg-2;
-        color: $color-grey-light-1;
-        justify-self: start;
-
-        &:hover {
-            background-color: #7d8a83;
-        }
-    }
-
-    &__notice {
-        font-size: 1.4rem;
-        line-height: 2rem;
-        color: $color-grey-dark-1;
-    }
-
-    @media (max-width: 479px) {
-        padding: 2.5rem 2rem;
-
-        &__row {
-            grid-template-columns: 1fr;
-        }
+    iframe {
+        display: block;
+        margin: 0 auto;
     }
 }

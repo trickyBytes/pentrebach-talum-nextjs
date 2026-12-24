@@ -2,7 +2,8 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import type { Cottage } from '../data/cottage';
 import PhotoGallery from './PhotoGallery';
-import BookingForm from './BookingForm';
+import SmoobuBooking from './SmoobuBooking';
+import { cottageGroups } from '../data/booking';
 import { RoomSvg, type RoomDef } from '../experiments/popty-svg/rooms';
 
 /**
@@ -127,10 +128,10 @@ export default function CottagePage({ cottage, house, rooms }: { cottage: Cottag
                         </div>
                         <p className="property-book__period">{p.price.period}</p>
                         <p className="property-book__help">
-                            Questions before you book? Read the <a href="/faq">FAQ</a> or <a href="/contact">contact us</a>.
+                            Pick your dates below to see availability, then book and pay online. Questions first? Read the <a href="/faq">FAQ</a> or <a href="/contact">contact us</a>.
                         </p>
                     </div>
-                    <BookingForm cottage={p.name} />
+                    <SmoobuBooking groups={cottageGroups(cottage.slug)} className="property-book__tool" />
                 </div>
             </section>
         </>

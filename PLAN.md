@@ -78,7 +78,7 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 - [ ] Hero mobile portrait (~412px): content runs off the bottom (see CLAUDE.md "Known issues")
 - [ ] Remove the empty `_sidebar.scss` (and `_homes.scss` if Pricing gets its own partial) and their imports; `_gallery.scss` is now used
 - [x] Intro "Our Properties" learn-more link → `#cottages`
-- [ ] Wire up the header "Book Now!" button (Webflow has a booking modal: from/to dates + message)
+- [x] Header "Book Now!" → `/book` (Smoobu booking tool, see Phase 3)
 - [ ] Accessibility pass: alt text, heading order, focus states, colour contrast
 - [ ] Swap `<img>` for `next/image` where it helps
 - [ ] Set the page `<title>` and metadata
@@ -86,11 +86,12 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 ## Phase 3 — Other pages (scope TBD)
 ### [x] Y Popty cottage page → `app/popty/page.tsx`, content in `app/data/popty.ts`, `styles/_property.scss` + `styles/_gallery.scss`
 - Page layout is shared: `app/components/CottagePage.tsx` takes a `Cottage` (`app/data/cottage.ts`), an optional whole-house drawing and the room vignettes
-- Sections: photo hero with price + facts, overview, photo gallery (lightbox), room-by-room isometric drawings, amenities, booking enquiry
+- Sections: photo hero with price + facts, overview, photo gallery (lightbox), room-by-room isometric drawings, amenities, booking (Smoobu embed)
 - Styled from the Tulum style guide CSS (Karla 1.7rem body in #6e7a73, Cormorant headings, uppercase eyebrows, sage buttons)
 - Homepage hero "book today!" → `/popty#book`; Intro "Our Properties" → `/popty`
 - [ ] Owners to check the drafted copy, captions and amenities list (written from the photos)
-- [ ] Booking form isn't connected to anything (says so on submit); decide on email / booking service
+- [x] Booking: the enquiry form is replaced by the Smoobu booking tool (`app/components/SmoobuBooking.tsx`, config in `app/data/booking.ts`)
+- [x] Smoobu groups: Llaethdy 1120369, Popty 1120372 (confirmed by user); each cottage page shows only its own cottage
 - [ ] Drawings are imported from `app/experiments/popty-svg/`; move to `app/components/` if they stay
 
 ### [x] Llaethdy cottage page → `app/llaethdy/page.tsx`, content in `app/data/llaethdy.ts`
@@ -103,7 +104,10 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 The Webflow nav links to: `/about-us`, `/faq`, `/blog`, `/contact-us`.
 Template-only pages (style guide, licensing, changelog, instructions, 401/404) are not needed.
 - [ ] Decide which pages are in scope
-- [ ] Contact / booking page (hero CTA currently links to `/contact`, which doesn't exist yet)
+- [x] Booking page → `app/book/page.tsx`, `styles/_book.scss`: Smoobu tool for both cottages, the same embed as the old site's `book.html`
+- [ ] Contact page (`/contact` links from the booking help text don't land yet)
+- Bell tents (old site's `book_bell.html`): not wanted on the new site (user)
+- Smoobu takes payment, so booking copy says "book and pay online"
 
 ## Experiments
 ### [~] Isometric Ty Popty interior
@@ -132,11 +136,12 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 - Real pricing tiers and currency
 - Real review content
 - Which secondary pages to build
-- Booking: modal, contact form, or external booking service?
+- ~~Booking~~: decided, Smoobu embed (their API needs server-side HMAC keys and takes no payments)
 
 ---
 
 ## Log
+- **2026-12-24** — Bookings: Smoobu booking tool embedded on `/book` and both cottage pages, replacing the enquiry form.
 - **2026-12-24** — Homepage Story / Welcome band.
 - **2026-12-24** — Homepage "The grounds" section from the outside photos; committed the cottages section (`6cb17d6`).
 - **2026-12-24** — Homepage "Cottages available" section (Popty + Llaethdy rows with room drawings).
