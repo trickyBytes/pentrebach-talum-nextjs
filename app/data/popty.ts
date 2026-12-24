@@ -6,19 +6,20 @@
  * public/img/popty and should be checked by the owners before going live.
  */
 
+import { ICONS, type Cottage } from './cottage';
+
 const photo = (n: number) => `/img/popty/8702441-Stills-interior${n}(1).jpg`;
 
-export type Photo = { src: string; alt: string; caption: string };
-
-export const popty = {
+export const popty: Cottage = {
+  slug: 'popty',
   name: 'Y Popty',
   tagline: 'A stone cottage with an inglenook fire, a short walk from the sea',
   heroImage: photo(39),
 
   facts: [
-    { icon: '/img/66a8c4268dad82efb9a0c08e_Hero-1.png', label: 'Sleeps 6', detail: '3 bedrooms' },
-    { icon: '/img/66a8c4268dad82efb9a0c0a4_Hero-2.png', label: '1 bathroom', detail: 'Bath with shower' },
-    { icon: '/img/66a8c4268dad82efb9a0c09b_Hero-3.png', label: 'Wood stove', detail: 'In the inglenook' },
+    { icon: ICONS.house, label: 'Sleeps 6', detail: '3 bedrooms' },
+    { icon: ICONS.bath, label: '1 bathroom', detail: 'Bath with shower' },
+    { icon: ICONS.person, label: 'Wood stove', detail: 'In the inglenook' },
   ],
 
   price: { amount: '£300', currency: 'gbp', period: 'Weekend, 3 nights, Friday to Monday' },
@@ -42,13 +43,15 @@ export const popty = {
     { src: photo(36), alt: 'Double bedroom with a pine bed, lilac bedding and floral curtains', caption: 'Bedroom 2, double' },
     { src: photo(35), alt: 'Bunk room with pine bunk beds, wardrobe and chair', caption: 'Bedroom 1, bunks' },
     { src: photo(37), alt: 'Bathroom with a bath, floral shower curtain and exposed stone wall', caption: 'Bathroom' },
-  ] satisfies Photo[],
+  ],
 
   sleeping: [
     { room: 'Bedroom 1', beds: 'Pine bunk beds (2 singles)' },
     { room: 'Bedroom 2', beds: 'Double bed, facing the window' },
     { room: 'Bedroom 3', beds: 'Double bed, cast-iron fireplace' },
   ],
+
+  layoutNote: 'Downstairs is one long sitting and dining room with the kitchen at the back. Upstairs, the three bedrooms and the bathroom open off the landing.',
 
   amenities: [
     {

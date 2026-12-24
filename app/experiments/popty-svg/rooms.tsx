@@ -11,7 +11,7 @@
 import type { ReactNode } from 'react';
 import { S, box, darken, lighten, planMatrix, project, sortDrawables, type Bounds, type Drawable } from './iso';
 import { renderDrawable } from './draw';
-import { C, buildFirst, buildGround } from './scene';
+import { C, buildFirst, buildGround, type FloorScene } from './scene';
 import { DEPTH, EXT, WIDTH, first, ground, type Floor, type Rect } from './tyPoptyPlan';
 
 type Rot = 0 | 1 | 2 | 3;
@@ -25,7 +25,7 @@ type Decor =
   | { t: 'picture'; u: number; v: number; w: number; h: number; art: Art; frame?: string }
   | { t: 'mirror'; u: number; v: number; w: number; h: number }
   | { t: 'radiator'; u0: number; u1: number }
-  | { t: 'tiles'; u0: number; u1: number; v0: number; v1: number; kind: 'white' | 'checker' }
+  | { t: 'tiles'; u0: number; u1: number; v0: number; v1: number; kind: 'white' | 'checker' | 'granite' }
   | { t: 'stone'; u0: number; u1: number }
   | { t: 'fireplace'; u: number; w: number }
   | { t: 'joists' };
@@ -35,6 +35,8 @@ type Feature =
   | { t: 'inglenook'; wall: WallId; from: number; to: number; h: number; depth: number; stove: [number, number] }
   | { t: 'alcove'; wall: WallId; from: number; to: number; h: number; depth: number };
 
+type FloorKind = 'carpet' | 'slate' | 'oak' | 'greywood' | 'terracotta';
+
 export type RoomDef = {
   id: string;
   name: string;
@@ -42,7 +44,7 @@ export type RoomDef = {
   floor: 'ground' | 'first';
   rect: Rect; // plan rectangle (interior)
   rot: Rot;
-  flooring: { kind: 'carpet' | 'slate' | 'oak'; color?: string };
+  flooring: { kind: FloorKind; color?: string };
   walls: { finish: Finish; color: string };
   curtains?: Fabric;
   frosted?: boolean;
@@ -52,13 +54,17 @@ export type RoomDef = {
   omit?: Rect[]; // plan areas whose furniture is left out
   wallT?: number; // cut wall thickness (default 0.2)
   /** Per-area floor finishes (plan rects), drawn over `flooring`. */
-  floors?: { rects: Rect[]; kind: 'carpet' | 'slate' | 'oak'; color?: string }[];
+  floors?: { rects: Rect[]; kind: FloorKind; color?: string }[];
   /** Holes in the floor (plan rects), e.g. a stairwell. */
   holes?: Rect[];
   /** Curtain fabric per window, overriding `curtains`. */
   curtainsFor?: (o: LocalOpening) => Fabric | undefined;
   /** Change or drop (return null) individual furniture parts, in plan space. */
   adjust?: (d: Drawable) => Drawable | null;
+  /** Another cottage's plan and furniture (defaults to Ty Popty's). */
+  source?: { floor: Floor; scene: FloorScene };
+  /** Conservatory: back walls are glass above a low stone wall, windows ignored. */
+  glazed?: boolean;
 };
 
 export const ROOMS: RoomDef[] = [
@@ -181,10 +187,11 @@ function roomOpenings(def: RoomDef, floor: Floor, f: ReturnType<typeof frame>): 
   const out: LocalOpening[] = [];
   floor.openings.forEach((o) => {
     let a: [number, number]; let b: [number, number];
-    if (o.side === 'W' && near(rx, EXT)) { a = [rx, o.from]; b = [rx, o.to]; }
-    else if (o.side === 'E' && near(rx + rw, WIDTH - EXT)) { a = [rx + rw, o.from]; b = [rx + rw, o.to]; }
-    else if (o.side === 'N' && near(rz, EXT)) { a = [o.from, rz]; b = [o.to, rz]; }
-    else if (o.side === 'S' && near(rz + rd, DEPTH - EXT)) { a = [o.from, rz + rd]; b = [o.to, rz + rd]; }
+    const face = o.at ?? { W: EXT, E: WIDTH - EXT, N: EXT, S: DEPTH - EXT }[o.side];
+    if (o.side === 'W' && near(rx, face)) { a = [rx, o.from]; b = [rx, o.to]; }
+    else if (o.side === 'E' && near(rx + rw, face)) { a = [rx + rw, o.from]; b = [rx + rw, o.to]; }
+    else if (o.side === 'N' && near(rz, face)) { a = [o.from, rz]; b = [o.to, rz]; }
+    else if (o.side === 'S' && near(rz + rd, face)) { a = [o.from, rz + rd]; b = [o.to, rz + rd]; }
     else return;
     const vertical = o.side === 'W' || o.side === 'E';
     const lo = vertical ? rz : rx;
@@ -206,7 +213,7 @@ const houses = {
 
 function buildRoom(def: RoomDef) {
   const f = frame(def);
-  const house = houses[def.floor];
+  const house = def.source?.scene ?? houses[def.floor];
   const groups = new Map<number, Drawable[]>();
   house.drawables.forEach((orig) => {
     if (orig.group === undefined || orig.group < 0) return; // walls and wall-hung items
@@ -228,7 +235,7 @@ function buildRoom(def: RoomDef) {
   };
   const rugs = house.rugs.filter(keepRect).map((r) => ({ ...f.rect(r), color: r.color }));
   const shadows = house.shadows.filter(keepRect).map(f.rect);
-  const openings = roomOpenings(def, def.floor === 'ground' ? ground : first, f);
+  const openings = roomOpenings(def, def.source?.floor ?? (def.floor === 'ground' ? ground : first), f);
   const floors = (def.floors ?? []).map((fl) => ({ ...fl, rects: fl.rects.map(f.rect) }));
   const holes = (def.holes ?? []).map(f.rect);
   return { W: f.W, D: f.D, drawables, rugs, shadows, openings, floors, holes };
@@ -369,7 +376,8 @@ function DecorItem({ d, len }: { d: Decor; len: number }) {
 
 function RegionFinish({ d }: { d: Decor }) {
   if (d.t === 'tiles') {
-    return <rect x={d.u0} y={d.v0} width={d.u1 - d.u0} height={d.v1 - d.v0} fill={d.kind === 'checker' ? 'url(#checker)' : 'url(#tiles-white)'} />;
+    const fill = { checker: 'url(#checker)', white: 'url(#tiles-white)', granite: 'url(#granite)' }[d.kind];
+    return <rect x={d.u0} y={d.v0} width={d.u1 - d.u0} height={d.v1 - d.v0} fill={fill} />;
   }
   if (d.t === 'stone') return <rect x={d.u0} y={0} width={d.u1 - d.u0} height={H} fill="url(#stone)" />;
   return null;
@@ -384,6 +392,26 @@ const FABRIC: Record<Fabric, string> = {
   grey: '#8d8e99',
 };
 
+/** Conservatory glazing, in wall coordinates. */
+const GLAZE = { sill: 0.74, head: 2.22, transom: 1.9, inset: 0.05, bay: 0.72 };
+
+function Glazing({ len }: { len: number }) {
+  const n = Math.max(1, Math.round((len - GLAZE.inset * 2) / GLAZE.bay));
+  const step = (len - GLAZE.inset * 2) / n;
+  const white = '#fbfaf6';
+  return (
+    <g>
+      <rect x={0} y={0} width={len} height={GLAZE.sill - 0.04} fill="url(#stone)" />
+      <rect x={0} y={GLAZE.sill - 0.05} width={len} height={0.06} fill={white} />
+      <rect x={0} y={GLAZE.head} width={len} height={H - GLAZE.head} fill={white} />
+      <rect x={0} y={GLAZE.transom} width={len} height={0.04} fill={white} />
+      {Array.from({ length: n + 1 }, (_, i) => (
+        <rect key={i} x={GLAZE.inset + i * step - 0.03} y={GLAZE.sill} width={0.06} height={GLAZE.head - GLAZE.sill} fill={white} />
+      ))}
+    </g>
+  );
+}
+
 function BackWall({ wall, len, def, openings, features, id }: {
   wall: WallId; len: number; def: RoomDef; openings: LocalOpening[]; features: Feature[]; id: string;
 }) {
@@ -395,6 +423,13 @@ function BackWall({ wall, len, def, openings, features, id }: {
   const hole = (a0: number, a1: number, v0: number, v1: number) => holes.push(`M${a0} ${v0} H${a1} V${v1} H${a0} Z`);
   const T = def.wallT ?? 0.2;
   const g = -Math.min(T / 2, 0.12);
+
+  if (def.glazed) {
+    // One long pane above a stone dwarf wall; mullions and a transom drawn over it below
+    hole(GLAZE.inset, len - GLAZE.inset, GLAZE.sill, GLAZE.head);
+    behind.push(<polygon key="glass" points={poly([at(GLAZE.inset, GLAZE.sill, g), at(GLAZE.inset, GLAZE.head, g), at(len - GLAZE.inset, GLAZE.head, g), at(len - GLAZE.inset, GLAZE.sill, g)])} fill="url(#seaview)" />);
+    openings = [];
+  }
 
   openings.forEach((o, i) => {
     const s = o.kind === 'door' ? 0 : SILL;
@@ -466,10 +501,11 @@ function BackWall({ wall, len, def, openings, features, id }: {
           {features.filter((f) => f.t === 'inglenook').map((f, i) => (
             <rect key={i} x={f.from - 0.12} y={f.h} width={f.to - f.from + 0.24} height={0.3} fill="url(#brick)" />
           ))}
-          <rect x={0} y={0} width={len} height={0.12} fill={C.pine} />
-          <rect x={0} y={0.11} width={len} height={0.015} fill={C.pineDark} />
+          {!def.glazed && <rect x={0} y={0} width={len} height={0.12} fill={C.pine} />}
+          {!def.glazed && <rect x={0} y={0.11} width={len} height={0.015} fill={C.pineDark} />}
           <rect x={0} y={0} width={len} height={H} fill="url(#wallshade)" />
         </g>
+        {def.glazed && <Glazing len={len} />}
         {decor.map((d, i) => <DecorItem key={i} d={d} len={len} />)}
       </g>
       {/* Pine sill boards, then curtains just in front of the wall */}
@@ -575,6 +611,48 @@ export function SharedDefs() {
         <rect x={0.45} y={0.18} width={1.15} height={0.18} fill="#c99f6e" />
         <path d="M0 0H2.4M0 .18H2.4M.95 0V.18M1.55 0V.18M.45 .18V.36M1.6 .18V.36" stroke="#9c7445" strokeOpacity={0.35} strokeWidth={0.007} />
       </pattern>
+      <pattern id="greywood" patternUnits="userSpaceOnUse" width={2.4} height={0.4}>
+        <rect width={2.4} height={0.4} fill="#b9b8b2" />
+        <rect width={1.1} height={0.2} fill="#c2c1bb" />
+        <rect x={1.7} width={0.7} height={0.2} fill="#b1b0aa" />
+        <rect x={0.6} y={0.2} width={1.2} height={0.2} fill="#c6c5bf" />
+        <path d="M0 0H2.4M0 .2H2.4M1.1 0V.2M1.7 0V.2M.6 .2V.4M1.8 .2V.4" stroke="#8f8e88" strokeOpacity={0.45} strokeWidth={0.008} />
+      </pattern>
+      <pattern id="terracotta" patternUnits="userSpaceOnUse" width={0.6} height={0.6}>
+        <rect width={0.6} height={0.6} fill="#c8703f" />
+        <rect width={0.3} height={0.3} fill="#cf7a48" />
+        <rect x={0.3} y={0.3} width={0.3} height={0.3} fill="#c26a3b" />
+        <path d="M0 0H.6M0 .3H.6M0 0V.6M.3 0V.6" stroke="#f0dcc4" strokeWidth={0.012} />
+      </pattern>
+      <pattern id="granite" patternUnits="userSpaceOnUse" width={0.3} height={0.3}>
+        <rect width={0.3} height={0.3} fill="#c9a593" />
+        <circle cx={0.05} cy={0.07} r={0.012} fill="#8e6a5c" />
+        <circle cx={0.19} cy={0.12} r={0.009} fill="#efe0d4" />
+        <circle cx={0.24} cy={0.25} r={0.013} fill="#9d7a6a" />
+        <circle cx={0.1} cy={0.22} r={0.008} fill="#efe0d4" />
+      </pattern>
+      <linearGradient id="seaview" x1={0} y1={0} x2={0} y2={1}>
+        {/* screen space: sky at the top, a band of sea, then fields */}
+        <stop offset={0} stopColor="#f4f6f4" />
+        <stop offset={0.48} stopColor="#e6eeef" />
+        <stop offset={0.5} stopColor="#c3d7e0" />
+        <stop offset={0.58} stopColor="#a4bfcc" />
+        <stop offset={0.6} stopColor="#b8d3a0" />
+        <stop offset={1} stopColor="#8fb574" />
+      </linearGradient>
+      <pattern id="stone-px" patternUnits="userSpaceOnUse" width={40} height={26}>
+        <rect width={40} height={26} fill="#cfc8b8" />
+        <rect x={1} y={1} width={15} height={11} rx={3} fill="#8d9196" />
+        <rect x={18} y={1} width={20} height={10} rx={3} fill="#a3a7aa" />
+        <rect x={1} y={14} width={22} height={11} rx={3} fill="#7f858a" />
+        <rect x={25} y={13} width={14} height={12} rx={3} fill="#b2b3ad" />
+      </pattern>
+      <pattern id="floral-pink-px" patternUnits="userSpaceOnUse" width={14} height={14}>
+        <rect width={14} height={14} fill="#c98c8f" />
+        <circle cx={4} cy={4} r={2.4} fill="#e6b9a8" />
+        <circle cx={10} cy={10} r={2} fill="#a8545e" />
+        <ellipse cx={10} cy={3} rx={2} ry={1} fill="#8aa07a" />
+      </pattern>
       <pattern id="speckle" patternUnits="userSpaceOnUse" width={0.2} height={0.2}>
         <circle cx={0.04} cy={0.06} r={0.008} fill="#fff" opacity={0.25} />
         <circle cx={0.14} cy={0.15} r={0.007} fill="#000" opacity={0.08} />
@@ -610,8 +688,7 @@ export function SharedDefs() {
 
 export const CUT = '#f8f3ea';
 
-const finishFill = (kind: 'carpet' | 'slate' | 'oak', color?: string) =>
-  kind === 'slate' ? 'url(#slate)' : kind === 'oak' ? 'url(#oak)' : color!;
+const finishFill = (kind: FloorKind, color?: string) => (kind === 'carpet' ? color! : `url(#${kind})`);
 
 /** Room-local size and wall thickness, for laying out an SVG around one or more layers. */
 export function roomSize(def: RoomDef) {

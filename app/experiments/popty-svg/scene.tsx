@@ -88,9 +88,9 @@ function bbox(items: Bounds[]): Bounds {
 // Furniture is described in a local frame centred on its footprint, front facing
 // local −z, then rotated to a heading. Only 90° turns, so boxes stay axis-aligned.
 
-type LBox = { p: [number, number, number]; s: [number, number, number]; color: string; top?: string };
+export type LBox = { p: [number, number, number]; s: [number, number, number]; color: string; top?: string };
 
-function orient(cx: number, cz: number, facing: Heading, parts: LBox[]): Drawable[] {
+export function orient(cx: number, cz: number, facing: Heading, parts: LBox[]): Drawable[] {
   return parts.map(({ p: [lx, ly, lz], s: [sw, sh, sd], color, top }) => {
     let x = lx, z = lz, w = sw, d = sd;
     if (facing === 'S') { x = -lx; z = -lz; }
@@ -100,7 +100,7 @@ function orient(cx: number, cz: number, facing: Heading, parts: LBox[]): Drawabl
   });
 }
 
-function bed(cx: number, cz: number, w: number, l: number, head: Heading, duvet = C.teal, wood = C.frame, pillow = C.linen) {
+export function bed(cx: number, cz: number, w: number, l: number, head: Heading, duvet = C.teal, wood = C.frame, pillow = C.linen) {
   const hz = -l / 2;
   const parts: LBox[] = [
     { p: [0, 0.15, 0], s: [w, 0.3, l], color: wood },
@@ -117,7 +117,7 @@ function bed(cx: number, cz: number, w: number, l: number, head: Heading, duvet 
   return orient(cx, cz, head, parts);
 }
 
-function sofa(cx: number, cz: number, l: number, facing: Heading, depth = 0.9, color = C.sofa, cushion = C.gold) {
+export function sofa(cx: number, cz: number, l: number, facing: Heading, depth = 0.9, color = C.sofa, cushion = C.gold) {
   const parts: LBox[] = [
     { p: [0, 0.22, 0.05], s: [l - 0.36, 0.44, depth - 0.1], color },
     { p: [0, 0.6, depth / 2 - 0.11], s: [l, 0.42, 0.22], color },
@@ -132,7 +132,7 @@ function sofa(cx: number, cz: number, l: number, facing: Heading, depth = 0.9, c
   return orient(cx, cz, facing, parts);
 }
 
-function table(x: number, z: number, w: number, d: number, h = 0.75, color = C.frame): Drawable[] {
+export function table(x: number, z: number, w: number, d: number, h = 0.75, color = C.frame): Drawable[] {
   const t = 0.05;
   return [
     box(x, z, w, d, h - t, t, color),
@@ -141,7 +141,7 @@ function table(x: number, z: number, w: number, d: number, h = 0.75, color = C.f
   ];
 }
 
-function chair(cx: number, cz: number, facing: Heading, seat = C.gold, legs = C.frame) {
+export function chair(cx: number, cz: number, facing: Heading, seat = C.gold, legs = C.frame) {
   return orient(cx, cz, facing, [
     { p: [-0.15, 0.22, -0.15], s: [0.04, 0.44, 0.04], color: legs },
     { p: [0.15, 0.22, -0.15], s: [0.04, 0.44, 0.04], color: legs },
@@ -153,7 +153,7 @@ function chair(cx: number, cz: number, facing: Heading, seat = C.gold, legs = C.
 }
 
 /** Moulded armchair on a bentwood frame (the red one in the sitting room). */
-function armchair(cx: number, cz: number, facing: Heading) {
+export function armchair(cx: number, cz: number, facing: Heading) {
   return orient(cx, cz, facing, [
     { p: [-0.33, 0.04, 0], s: [0.05, 0.08, 0.72], color: C.pine },
     { p: [0.33, 0.04, 0], s: [0.05, 0.08, 0.72], color: C.pine },
@@ -165,7 +165,7 @@ function armchair(cx: number, cz: number, facing: Heading) {
 }
 
 /** Pine bunk beds: plan corner + size. Long axis is whichever of w/d is longer; pillows at the low end, guard rail on `open` side. */
-function bunk(x: number, z: number, w: number, d: number, open: 'N' | 'S' | 'W' = 'W'): Drawable[] {
+export function bunk(x: number, z: number, w: number, d: number, open: 'N' | 'S' | 'W' = 'W', wood = C.pine, slat = C.pineDark): Drawable[] {
   const post = 0.07;
   const alongX = w > d;
   // b(long0, short0, longLen, shortLen, y, h): a box in (long, short) terms
@@ -173,19 +173,19 @@ function bunk(x: number, z: number, w: number, d: number, open: 'N' | 'S' | 'W' 
     alongX ? box(x + a, z + c, la, lc, y, h, color) : box(x + c, z + a, lc, la, y, h, color);
   const L = alongX ? w : d; const Sh = alongX ? d : w;
   const out: Drawable[] = [];
-  [[0, 0], [L - post, 0], [0, Sh - post], [L - post, Sh - post]].forEach(([a, c]) => out.push(b(a, c, post, post, 0, 1.72, C.pine)));
+  [[0, 0], [L - post, 0], [0, Sh - post], [L - post, Sh - post]].forEach(([a, c]) => out.push(b(a, c, post, post, 0, 1.72, wood)));
   [0.22, 1.22].forEach((y) => {
-    out.push(b(post, post, L - post * 2, Sh - post * 2, y, 0.1, C.pineDark));
+    out.push(b(post, post, L - post * 2, Sh - post * 2, y, 0.1, slat));
     out.push(b(post + 0.02, post + 0.02, L - post * 2 - 0.04, Sh - post * 2 - 0.04, y + 0.1, 0.14, C.white));
     out.push(b(post + 0.45, post + 0.02, L - post * 2 - 0.47, Sh - post * 2 - 0.04, y + 0.24, 0.06, C.greyBed));
     out.push(b(post + 0.06, post + 0.08, 0.32, Sh - post * 2 - 0.16, y + 0.24, 0.1, C.linen));
   });
   // guard rail along the open side of the top bunk
-  out.push(open === 'W' && !alongX ? box(x, z + post, 0.05, d * 0.62, 1.5, 0.12, C.pine) : b(post, open === 'S' ? Sh - 0.05 : 0, L * 0.62, 0.05, 1.5, 0.12, C.pine));
+  out.push(open === 'W' && !alongX ? box(x, z + post, 0.05, d * 0.62, 1.5, 0.12, wood) : b(post, open === 'S' ? Sh - 0.05 : 0, L * 0.62, 0.05, 1.5, 0.12, wood));
   return out;
 }
 
-function wardrobe(x: number, z: number, w: number, d: number, h: number): Drawable[] {
+export function wardrobe(x: number, z: number, w: number, d: number, h: number): Drawable[] {
   return [
     box(x, z, w, d, 0, h, C.pine),
     box(x + w / 2 - 0.005, z - 0.006, 0.01, 0.006, 0.45, h - 0.55, C.pineDark),
@@ -193,14 +193,14 @@ function wardrobe(x: number, z: number, w: number, d: number, h: number): Drawab
   ];
 }
 
-function drawers(x: number, z: number, w: number, d: number, h: number): Drawable[] {
+export function drawers(x: number, z: number, w: number, d: number, h: number): Drawable[] {
   const out: Drawable[] = [box(x, z, w, d, 0, h, C.pine)];
   for (let k = 1; k < 3; k++) out.push(box(x + 0.03, z - 0.006, w - 0.06, 0.006, (h * k) / 3, 0.01, C.pineDark));
   return out;
 }
 
 /** Folded striped towels for the end of a bed. */
-function towels(x: number, z: number, y: number): Drawable[] {
+export function towels(x: number, z: number, y: number): Drawable[] {
   return [
     box(x, z, 0.36, 0.26, y, 0.05, '#e0a3c3', { south: 'url(#stripes-px)', east: 'url(#stripes-px)' }),
     box(x + 0.02, z + 0.02, 0.32, 0.22, y + 0.05, 0.05, '#e9c46a', { south: 'url(#stripes-px)', east: 'url(#stripes-px)' }),
@@ -215,28 +215,28 @@ function counter({ x, z, w, d }: Rect): Drawable[] {
   ];
 }
 
-function bath({ x, z, w, d }: Rect): Drawable[] {
+export function bath({ x, z, w, d }: Rect): Drawable[] {
   return [
     box(x, z, w, d, 0, 0.55, C.white),
     box(x + 0.08, z + 0.08, w - 0.16, d - 0.16, 0.55, 0.004, '#bcd9e0'),
   ];
 }
 
-function toilet(cx: number, cz: number, facing: Heading) {
+export function toilet(cx: number, cz: number, facing: Heading) {
   return orient(cx, cz, facing, [
     { p: [0, 0.2, -0.05], s: [0.36, 0.4, 0.5], color: C.white },
     { p: [0, 0.5, 0.22], s: [0.4, 0.4, 0.16], color: C.white },
   ]);
 }
 
-function basin(cx: number, cz: number, facing: Heading) {
+export function basin(cx: number, cz: number, facing: Heading) {
   return orient(cx, cz, facing, [
     { p: [0, 0.4, 0.05], s: [0.16, 0.8, 0.16], color: C.white },
     { p: [0, 0.85, 0], s: [0.55, 0.12, 0.42], color: C.white },
   ]);
 }
 
-function lamp(cx: number, cz: number, y = 0.5): Drawable[] {
+export function lamp(cx: number, cz: number, y = 0.5): Drawable[] {
   return [
     box(cx - 0.04, cz - 0.04, 0.08, 0.08, y, 0.22, C.frame),
     box(cx - 0.11, cz - 0.11, 0.22, 0.22, y + 0.22, 0.18, '#fff1d6', { top: '#fff8ea', east: '#f3dcb0' }),
@@ -303,7 +303,7 @@ function frame(x: number, z: number, y: number, w: number, h: number, face: 'E' 
 }
 
 /** Solid stacked stairs rising towards `up`. */
-function stairs({ x, z, w, d }: Rect, up: Heading, steps: number, rise: number, colors: [string, string] = [C.stair, darken(C.stair, 0.04)]): Drawable[] {
+export function stairs({ x, z, w, d }: Rect, up: Heading, steps: number, rise: number, colors: [string, string] = [C.stair, darken(C.stair, 0.04)]): Drawable[] {
   const out: Drawable[] = [];
   for (let i = 0; i < steps; i++) {
     const h = ((i + 1) * rise) / steps;

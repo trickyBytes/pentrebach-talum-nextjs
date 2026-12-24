@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-import type { Photo } from '../data/popty';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import type { Photo } from '../data/cottage';
 
 /** Photo grid; clicking a photo opens it large in a dialog with previous/next. */
 export default function PhotoGallery({ photos }: { photos: Photo[] }) {
@@ -29,11 +29,16 @@ export default function PhotoGallery({ photos }: { photos: Photo[] }) {
 
     const current = open === null ? null : photos[open];
 
+    // The first photo takes 2×2 cells; widen the last one so the final row has no gap
+    // (4 columns on desktop, 2 on mobile).
+    const n = photos.length;
+    const lastSpan = { '--span-d': 1 + ((4 - ((3 + n) % 4)) % 4), '--span-m': (n - 2) % 2 === 0 ? 2 : 1 } as CSSProperties;
+
     return (
         <>
             <ul className="gallery__grid">
                 {photos.map((p, i) => (
-                    <li key={p.src} className={`gallery__item${i === 0 ? ' gallery__item--wide' : ''}${i === photos.length - 1 ? ' gallery__item--span' : ''}`}>
+                    <li key={p.src} className={`gallery__item${i === 0 ? ' gallery__item--wide' : ''}${i === n - 1 ? ' gallery__item--span' : ''}`} style={i === n - 1 ? lastSpan : undefined}>
                         <button type="button" className="gallery__thumb" onClick={() => setOpen(i)} aria-label={`Open photo: ${p.caption}`}>
                             <Image src={p.src} alt={p.alt} fill sizes="(max-width: 767px) 50vw, 25vw" className="gallery__img" />
                             <span className="gallery__caption">{p.caption}</span>

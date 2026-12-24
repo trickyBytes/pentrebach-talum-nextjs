@@ -204,6 +204,13 @@ $property-bg: #f1f1ed;
         align-items: center;
         gap: 4rem;
         margin-bottom: 8rem;
+
+        // No whole-house drawing: the sleeping list sits centred above the rooms
+        &--no-plan {
+            grid-template-columns: minmax(0, 56rem);
+            justify-content: center;
+            margin-bottom: 6rem;
+        }
     }
 
     &__plan svg {

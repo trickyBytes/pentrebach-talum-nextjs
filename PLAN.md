@@ -75,13 +75,20 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 
 ## Phase 3 — Other pages (scope TBD)
 ### [x] Y Popty cottage page → `app/popty/page.tsx`, content in `app/data/popty.ts`, `styles/_property.scss` + `styles/_gallery.scss`
-- Sections: photo hero, facts bar + price, overview, photo gallery (lightbox), room-by-room isometric drawings, amenities, booking enquiry
+- Page layout is shared: `app/components/CottagePage.tsx` takes a `Cottage` (`app/data/cottage.ts`), an optional whole-house drawing and the room vignettes
+- Sections: photo hero with price + facts, overview, photo gallery (lightbox), room-by-room isometric drawings, amenities, booking enquiry
 - Styled from the Tulum style guide CSS (Karla 1.7rem body in #6e7a73, Cormorant headings, uppercase eyebrows, sage buttons)
 - Homepage hero "book today!" → `/popty#book`; Intro "Our Properties" → `/popty`
 - [ ] Owners to check the drafted copy, captions and amenities list (written from the photos)
 - [ ] Booking form isn't connected to anything (says so on submit); decide on email / booking service
 - [ ] Drawings are imported from `app/experiments/popty-svg/`; move to `app/components/` if they stay
-- [ ] Same page for Llaethdy (photos in `public/img/llaethdy/`) once Popty is signed off
+
+### [x] Llaethdy cottage page → `app/llaethdy/page.tsx`, content in `app/data/llaethdy.ts`
+- Sleeps 4 (double upstairs + bunk room), same £300 weekend price as Popty (confirmed by user)
+- Room vignettes from the right-hand plans in `public/floor_plan.png`: `app/experiments/popty-svg/llaethdy.tsx` (plan, furniture from the photos, `LLAETHDY_ROOMS`)
+- [ ] Owners to check the drafted copy, captions and amenities
+- [ ] No whole-house drawing yet: the footprint isn't a rectangle (conservatory bay to the north, bathroom out to the south) and the first floor only covers the west part; `RoomLayer` needs floor outlines first
+- [ ] Not linked from anywhere on the site yet
 
 The Webflow nav links to: `/about-us`, `/faq`, `/blog`, `/contact-us`.
 Template-only pages (style guide, licensing, changelog, instructions, 401/404) are not needed.
@@ -109,7 +116,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
   - Also at the top of `public/ty-popty-rooms.html` (builder takes the house DOM dump as a third argument)
 - **Three.js version (banked)**: branch `experiment/popty-iso-threejs`, route `/experiments/popty-iso`
 - NW ground-floor stair = open pine staircase behind the dining table (photo interior39)
-- To do: the conservatory cottage, decide where on the site it goes
+- Llaethdy uses the same engine: `RoomDef.source` points a vignette at another plan + furniture; `Opening.at` gives a wall's inner face for non-rectangular plans; `glazed` draws conservatory glazing over a stone dwarf wall; new floors `greywood`, `terracotta`
 
 ## Open questions
 - Real pricing tiers and currency
@@ -120,6 +127,8 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 ---
 
 ## Log
+- **2026-12-24** — Llaethdy page (`/llaethdy`) with room vignettes traced from the plan; cottage pages now share `CottagePage`.
+- **2026-12-24** — Committed the Popty page work (`7a197e0`).
 - **2026-12-24** — Site background changed from white to the template's off-white #f1f1ed (`$color-bg`).
 - **2026-12-24** — Popty page: price, facts and book button moved into the hero (homepage style); separate facts bar removed.
 - **2026-12-24** — Y Popty page built; fonts now wired via next/font CSS variables (were falling back to Times).

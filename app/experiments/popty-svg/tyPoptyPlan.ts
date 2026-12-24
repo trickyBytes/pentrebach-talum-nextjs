@@ -14,7 +14,11 @@ export type Rect = { x: number; z: number; w: number; d: number };
 export type Side = 'N' | 'S' | 'E' | 'W';
 
 /** A gap in an exterior wall. `from`/`to` run along the wall (x for N/S, z for E/W). */
-export type Opening = { side: Side; from: number; to: number; kind: 'window' | 'door' };
+export type Opening = {
+  side: Side; from: number; to: number; kind: 'window' | 'door';
+  /** Inner face of the wall (x for W/E, z for N/S). Defaults to Ty Popty's outer walls. */
+  at?: number;
+};
 
 /** `rect` positions the label; `extra` adds more floor patches for L-shaped rooms. */
 export type Room = {
