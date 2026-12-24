@@ -1,4 +1,5 @@
 import CottagesAvailable from './components/CottagesAvailable';
+import Grounds from './components/Grounds';
 
 export default function Home() {
     return (
@@ -67,6 +68,8 @@ export default function Home() {
             </section>
 
             <CottagesAvailable />
+
+            <Grounds />
 
             <section className="location">
                 <div className="location__wrapper">

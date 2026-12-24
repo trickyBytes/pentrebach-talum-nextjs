@@ -24,7 +24,7 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 2. Hero (incl. Y Popty card: title, £300 price, CTA, 3 features) ✅
 3. Intro (3 blocks: Sea Views / Our Properties / Activities) ✅
 4. Story / Welcome ("welcome to paradise", map image + vertical bg image)
-5. Amenities
+5. Amenities → built as **The grounds** ✅
 6. Pricing
 7. Reviews
 8. Logos ("As seen on")
@@ -41,7 +41,12 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 - Images: `Maps.png`, `Bg-vertical.jpg`; CTA "Access to the beach" → rewrite
 - Likely two-column: image collage + text
 
-### [ ] Amenities  → `styles/_amenities.scss` (new)
+### [x] Amenities → built as "The grounds": `app/components/Grounds.tsx`, `styles/_grounds.scss`
+- 3 × 3 checkerboard of grounds photos (`public/img/house-grnds/`) and text tiles (Views, Gardens, Play, Parking) with inline line icons; photos drift inside their tiles on scroll (`ParallaxGroup.tsx` sets `--parallax` -1…1; works in all browsers, off for reduced motion); `id="amenities"` for the Intro link
+- [ ] Owners to check the tile copy (slides, rounders field and parking are read from the photos and Intro text)
+- Unused photos for later: exterior19 (blue door), 21 (red gate), 22 (conservatory door), 24 (house and drive), 27 (tree-lined lane)
+
+#### Original notes
 - Eyebrow "AMENITIES", heading "Find the Best Amenities"
 - 3 image+text blocks (probably alternating): Amenities / Living / Luxury
 - Images: `Amenities-bg.jpg`, `Amenities.png`, `Amenities-2.png`, `Amenities-3.png`, `Icon-L.png`, `Icon-R.png`
@@ -128,6 +133,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 ---
 
 ## Log
+- **2026-12-24** — Homepage "The grounds" section from the outside photos; committed the cottages section (`6cb17d6`).
 - **2026-12-24** — Homepage "Cottages available" section (Popty + Llaethdy rows with room drawings).
 - **2026-12-24** — Committed the Llaethdy page (`7d84643`).
 - **2026-12-24** — Llaethdy page (`/llaethdy`) with room vignettes traced from the plan; cottage pages now share `CottagePage`.

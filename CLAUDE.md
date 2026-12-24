@@ -46,6 +46,7 @@ $font-display:  var(--font-cormorant), serif;
 | Intro     | `app/page.tsx` (inline)    | `styles/_intro.scss` |
 | Location  | `app/page.tsx` (inline)    | `styles/_location.scss` |
 | Cottages available | `app/components/CottagesAvailable.tsx` | `styles/_cottages.scss` |
+| The grounds | `app/components/Grounds.tsx` | `styles/_grounds.scss` |
 | Cottage pages | `app/components/CottagePage.tsx`, data in `app/data/` (`/popty`, `/llaethdy`) | `styles/_property.scss`, `styles/_gallery.scss` |
 | Footer    | `app/components/Footer.tsx` + `layout.tsx` | `styles/_footer.scss` |
 
