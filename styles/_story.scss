@@ -1,0 +1,107 @@
+// Homepage welcome band (app/components/Story.tsx), after the template's
+// "welcome to paradise": sage background, text left, tall drifting photo right.
+.story {
+    grid-column: full-start / full-end;
+    padding: 0;
+    font-size: inherit;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    // A shade darker than the template's sage so white text passes WCAG AA (4.6:1)
+    background-color: #6a786f;
+    overflow: hidden;
+
+    &__text {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 7% 3% 7% 2.5rem;
+    }
+
+    &__inner {
+        width: 100%;
+        max-width: 47rem;
+        color: #fff;
+    }
+
+    &__eyebrow {
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        line-height: 1.6rem;
+        text-transform: uppercase;
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-weight: 400;
+        font-size: 3.4rem;
+        line-height: 3.8rem;
+        margin: 1rem 0 1.6rem;
+    }
+
+    &__body {
+        font-size: 1.6rem;
+        line-height: 2.5rem;
+        margin-bottom: 2.4rem;
+    }
+
+    // Small framed photo, where the template has a looping waves clip
+    &__thumb {
+        position: relative;
+        width: 12.2rem;
+        height: 8.8rem;
+        border: 6px solid #fff;
+        margin-bottom: 1rem;
+        box-shadow: 0 0.6rem 1.6rem rgba($color-secondary, 0.18);
+    }
+
+    &__thumb-img {
+        object-fit: cover;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-family: $font-display;
+        font-size: 2rem;
+        color: #fff;
+        text-decoration: none;
+        transition: opacity 0.2s;
+
+        &:hover {
+            opacity: 0.75;
+        }
+    }
+
+    &__media {
+        position: relative;
+        min-height: 52rem;
+        overflow: hidden;
+    }
+
+    // Taller than its box so it can drift (ParallaxGroup sets --parallax -1 → 1)
+    &__parallax {
+        position: absolute;
+        inset: -12% 0;
+        transform: translate3d(0, calc(var(--parallax, 0) * 8%), 0);
+        will-change: transform;
+    }
+
+    &__img {
+        object-fit: cover;
+    }
+
+    @media (max-width: 767px) {
+        grid-template-columns: 1fr;
+
+        &__text {
+            justify-content: center;
+            padding: 6rem 2.5rem;
+        }
+
+        &__media {
+            min-height: 36rem;
+        }
+    }
+}

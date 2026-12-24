@@ -4,7 +4,7 @@ Living plan for recreating https://pentrebach-cottages.webflow.io/ in Next.js.
 Update this file as work progresses: tick boxes, add notes, and keep the
 "Next up" pointer current so any session can pick up where the last left off.
 
-**Next up:** Phase 1 → Story / Welcome section
+**Next up:** Contact page (so `/contact` links land somewhere), then Pricing / Reviews once real content arrives
 
 ---
 
@@ -23,7 +23,7 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 1. Header ✅
 2. Hero (incl. Y Popty card: title, £300 price, CTA, 3 features) ✅
 3. Intro (3 blocks: Sea Views / Our Properties / Activities) ✅
-4. Story / Welcome ("welcome to paradise", map image + vertical bg image)
+4. Story / Welcome ✅ ("welcome to paradise", map image + vertical bg image)
 5. Amenities → built as **The grounds** ✅
 6. Pricing
 7. Reviews
@@ -36,7 +36,11 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 
 ## Phase 1 — Remaining homepage sections
 
-### [ ] Story / Welcome  → `styles/_story.scss` (empty partial exists)
+### [x] Story / Welcome → `app/components/Story.tsx`, `styles/_story.scss`
+- Sage band (darkened to #6a786f for text contrast), text + framed red-gate photo + "10 minute walk to the beach" link to `#getting-there` (Location), tall lane photo drifting on scroll
+- [ ] Owners to check the copy
+
+#### Original notes
 - Eyebrow "welcome to paradise", heading (template: "Enjoy the Most Paradisiac Rental In the Caribbean" → rewrite for Eryri), body copy
 - Images: `Maps.png`, `Bg-vertical.jpg`; CTA "Access to the beach" → rewrite
 - Likely two-column: image collage + text
@@ -72,8 +76,8 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 
 ## Phase 2 — Fixes and polish
 - [ ] Hero mobile portrait (~412px): content runs off the bottom (see CLAUDE.md "Known issues")
-- [ ] Remove the empty `_sidebar.scss` / `_gallery.scss` and their imports if they aren't needed
-- [ ] Intro "Our Properties" learn-more link points to `#`; give it a real target
+- [ ] Remove the empty `_sidebar.scss` (and `_homes.scss` if Pricing gets its own partial) and their imports; `_gallery.scss` is now used
+- [x] Intro "Our Properties" learn-more link → `#cottages`
 - [ ] Wire up the header "Book Now!" button (Webflow has a booking modal: from/to dates + message)
 - [ ] Accessibility pass: alt text, heading order, focus states, colour contrast
 - [ ] Swap `<img>` for `next/image` where it helps
@@ -133,6 +137,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 ---
 
 ## Log
+- **2026-12-24** — Homepage Story / Welcome band.
 - **2026-12-24** — Homepage "The grounds" section from the outside photos; committed the cottages section (`6cb17d6`).
 - **2026-12-24** — Homepage "Cottages available" section (Popty + Llaethdy rows with room drawings).
 - **2026-12-24** — Committed the Llaethdy page (`7d84643`).

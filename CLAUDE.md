@@ -45,6 +45,7 @@ $font-display:  var(--font-cormorant), serif;
 | Hero      | `app/page.tsx` (inline)    | `styles/_hero.scss` |
 | Intro     | `app/page.tsx` (inline)    | `styles/_intro.scss` |
 | Location  | `app/page.tsx` (inline)    | `styles/_location.scss` |
+| Story / Welcome | `app/components/Story.tsx` | `styles/_story.scss` |
 | Cottages available | `app/components/CottagesAvailable.tsx` | `styles/_cottages.scss` |
 | The grounds | `app/components/Grounds.tsx` | `styles/_grounds.scss` |
 | Cottage pages | `app/components/CottagePage.tsx`, data in `app/data/` (`/popty`, `/llaethdy`) | `styles/_property.scss`, `styles/_gallery.scss` |

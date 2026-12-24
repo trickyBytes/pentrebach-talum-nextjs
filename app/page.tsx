@@ -1,5 +1,6 @@
 import CottagesAvailable from './components/CottagesAvailable';
 import Grounds from './components/Grounds';
+import Story from './components/Story';
 
 export default function Home() {
     return (
@@ -67,11 +68,13 @@ export default function Home() {
                 </div>
             </section>
 
+            <Story />
+
             <CottagesAvailable />
 
             <Grounds />
 
-            <section className="location">
+            <section className="location" id="getting-there">
                 <div className="location__wrapper">
                     <div className="location__heading">
                         <p className="location__eyebrow">Getting There</p>

@@ -21,7 +21,7 @@ export default function CottagesAvailable() {
                 <div className="cottages__heading">
                     <img src="/img/66a8c4268dad82efb9a0c0e7_Intro-2.png" width={50} alt="" />
                     <h2 className="cottages__title">Cottages Available for Booking</h2>
-                    <p className="cottages__subtitle">Two stone cottages a short walk from the beach</p>
+                    <p className="cottages__subtitle">Pick the one that suits you</p>
                     <span className="cottages__line" />
                 </div>
 
