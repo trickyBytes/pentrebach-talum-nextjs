@@ -4,7 +4,7 @@ Living plan for recreating https://pentrebach-cottages.webflow.io/ in Next.js.
 Update this file as work progresses: tick boxes, add notes, and keep the
 "Next up" pointer current so any session can pick up where the last left off.
 
-**Next up:** Contact page (so `/contact` links land somewhere), then Pricing / Reviews once real content arrives
+**Next up:** FAQ page (linked from the booking and contact pages), then Pricing / Reviews once real content arrives
 
 ---
 
@@ -105,9 +105,21 @@ The Webflow nav links to: `/about-us`, `/faq`, `/blog`, `/contact-us`.
 Template-only pages (style guide, licensing, changelog, instructions, 401/404) are not needed.
 - [ ] Decide which pages are in scope
 - [x] Booking page → `app/book/page.tsx`, `styles/_book.scss`: Smoobu tool for both cottages, the same embed as the old site's `book.html`
-- [ ] Contact page (`/contact` links from the booking help text don't land yet)
+- [x] Contact page → `app/contact/page.tsx`, `app/components/ContactForm.tsx`, details in `app/data/contact.ts`, `styles/_contact.scss`: form, contact cards (email, address, book, FAQ), directions by car/train from the old site, Google map
+- [ ] Contact form posts to Formspree (static site, so no server route). **To switch it on:** create a Formspree form sending to the owners' inbox, then build with `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT=https://formspree.io/f/<id>`. Until then the form opens the visitor's email app (mailto)
+- [ ] No phone number on the contact page (the old site only gives mobiles in the T&Cs, for the fire alarm). Add one?
+- [ ] FAQ page (`/faq` is linked from booking and contact)
 - Bell tents (old site's `book_bell.html`): not wanted on the new site (user)
 - Smoobu takes payment, so booking copy says "book and pay online"
+
+## Deployment (static)
+- `next.config.js`: `output: 'export'`, `trailingSlash: true`, `images.unoptimized`. `pnpm build` writes the site to `out/` (checked: every page prerenders and serves as plain files)
+- Upload `out/` to the bucket. Index document `index.html`, error document `404.html`
+- GCS website bucket, or S3 *website endpoint*, resolves `/contact/` → `contact/index.html` and redirects `/contact` → `/contact/` on its own
+- CloudFront in front of a private S3 bucket (REST origin with OAC) does **not** do that: it needs a small CloudFront Function that appends `index.html` to paths ending in `/` (and adds `/` to extensionless paths)
+- Build-time env: `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` (Formspree URL; public, safe to commit to CI config)
+- [ ] `public/` still holds experiment files that get uploaded too (`floor_plan.png`, `isomteric.png`, `ty-popty-*.html`, `/experiments/*` pages): drop them from the deploy before going live
+- [ ] Hosting choice (GCS vs S3 + CloudFront), domain, HTTPS, CI deploy
 
 ## Experiments
 ### [~] Isometric Ty Popty interior
@@ -141,6 +153,8 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 ---
 
 ## Log
+- **2026-12-24** — Static export set up for GCS / S3 hosting; contact form posts to Formspree (endpoint from env, mailto fallback).
+- **2026-12-24** — Contact page with mailto form, contact cards, directions and map.
 - **2026-12-24** — Bookings: Smoobu booking tool embedded on `/book` and both cottage pages, replacing the enquiry form.
 - **2026-12-24** — Homepage Story / Welcome band.
 - **2026-12-24** — Homepage "The grounds" section from the outside photos; committed the cottages section (`6cb17d6`).

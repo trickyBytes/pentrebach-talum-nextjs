@@ -10,6 +10,8 @@ Welsh coastal property rental site. Main property: **Y Popty** cottage, Eryri (S
 - Next.js 14.2.5, App Router, TypeScript
 - SCSS (7-1 pattern, `styles/` dir), imported via `styles/main.scss`
 - pnpm
+- **Static export** (`output: 'export'` in `next.config.js`): no API routes, server actions, middleware or image optimisation. Anything dynamic (booking, contact form) goes through a third-party service from the browser. `next build` → `out/`
+- Don't run `next build` while `next dev` is running: they share `.next/`
 - Dev server runs on **port 3001** (not 3000 — 3000 is taken by something else)
 
 ## Architecture
@@ -49,6 +51,7 @@ $font-display:  var(--font-cormorant), serif;
 | Cottages available | `app/components/CottagesAvailable.tsx` | `styles/_cottages.scss` |
 | The grounds | `app/components/Grounds.tsx` | `styles/_grounds.scss` |
 | Cottage pages | `app/components/CottagePage.tsx`, data in `app/data/` (`/popty`, `/llaethdy`) | `styles/_property.scss`, `styles/_gallery.scss` |
+| Contact | `app/contact/page.tsx`, `app/components/ContactForm.tsx`, `app/data/contact.ts` | `styles/_contact.scss` |
 | Booking (Smoobu embed) | `app/book/page.tsx`, `app/components/SmoobuBooking.tsx`, config `app/data/booking.ts` | `styles/_book.scss` |
 | Footer    | `app/components/Footer.tsx` + `layout.tsx` | `styles/_footer.scss` |
 
