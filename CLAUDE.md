@@ -1,6 +1,8 @@
 # Pentrebach Talum — Claude Context
 
 ## Project
+**Start each session by reading `PLAN.md`** (the persistent plan of action) and update it as work progresses.
+
 Recreating https://pentrebach-cottages.webflow.io/ section by section in Next.js.
 Welsh coastal property rental site. Main property: **Y Popty** cottage, Eryri (Snowdonia).
 
@@ -27,10 +29,11 @@ $color-grey-light-1: #f9f7f6;
 $color-grey-light-2: #aaa;
 $color-grey-dark-1:  #54483A;
 $color-grey-dark-2:  #6D5D4B;
+$color-bg:           #f1f1ed;   // off-white page background (body, header)
 $color-bg-2:         #8a968f;   // sage green — header book btn, mobile menu book btn
 $color-bg-3:         #d4d6ce;   // light sage — location section bg
-$font-primary:  '__Karla_4e868f';
-$font-display:  '__Cormorant_Upright_8a70bf';
+$font-primary:  var(--font-karla), sans-serif;      // next/font variable set on <html> in layout.tsx
+$font-display:  var(--font-cormorant), serif;
 ```
 
 ## Sections — status
@@ -45,12 +48,8 @@ $font-display:  '__Cormorant_Upright_8a70bf';
 | Footer    | `app/components/Footer.tsx` + `layout.tsx` | `styles/_footer.scss` |
 
 ### Not yet built
-- Y Popty cottage card section
-- Story section
-- Amenities section
-- Homes / Pricing section
-- Reviews section
-- Logos / "As seen on" section
+See **`PLAN.md`** for the remaining sections, ordered work, and open questions.
+(The Y Popty card is part of the Hero, so it's already done.)
 
 ## Known issues / parked
 - **Hero portrait mobile (Pixel 7, ~412px wide)**: content (title, price, features) goes

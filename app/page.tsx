@@ -9,7 +9,7 @@ export default function Home() {
                             <span className="hero__price">£300</span>
                             <span className="hero__currency">gbp</span>
                         </div>
-                        <a href="/contact" className="hero__button">book today!</a>
+                        <a href="/popty#book" className="hero__button">book today!</a>
                     </div>
                     <p className="hero__subtitle">Weekend, 3 nights, Friday to Monday</p>
                     <div className="hero__features">
@@ -49,7 +49,7 @@ export default function Home() {
                             <h3 className="intro__item-title">Our Properties</h3>
                             <p>All our guests can enjoy truly spectacular sunsets from our patios as well as from window seats and conservatories. If you&apos;re lucky you might even spot a pod of dolphins swimming past on their way to the beautiful Mawddach Estuary.</p>
                             <div className="intro__item-cta">
-                                <a href="#" className="intro__button">learn more</a>
+                                <a href="/popty" className="intro__button">learn more</a>
                             </div>
                         </div>
                         <div className="intro__item">

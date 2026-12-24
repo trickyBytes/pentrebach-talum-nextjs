@@ -1,0 +1,211 @@
+// Experiments: isometric Ty Popty illustration (app/experiments/popty-svg)
+.popty-iso {
+  grid-column: full-start / full-end;
+  padding: 8rem 0 0;
+  font-size: inherit;
+  position: relative;
+  height: 100vh;
+  min-height: 60rem;
+  background: radial-gradient(ellipse at 60% 40%, $color-grey-light-1 0%, darken($color-bg-3, 4%) 100%);
+
+  &__stage {
+    position: absolute;
+    inset: 10rem 3rem 3rem 32rem;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__panel {
+    position: absolute;
+    top: 11rem;
+    left: 3rem;
+    width: 26rem;
+    padding: 2.4rem;
+    display: grid;
+    gap: 1.4rem;
+    background: rgba($color-grey-light-1, 0.88);
+    backdrop-filter: blur(6px);
+    border-radius: 4px;
+    box-shadow: 0 1rem 3rem rgba($color-secondary, 0.12);
+    font-size: 1.5rem;
+    color: $color-grey-dark-1;
+  }
+
+  &__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 1.2rem;
+    color: $color-primary;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: 4rem;
+    line-height: 1;
+    color: $color-secondary;
+  }
+
+  &__sub {
+    font-size: 1.4rem;
+  }
+
+  &__group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+
+    &--two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__btn {
+    font: inherit;
+    font-size: 1.3rem;
+    padding: 0.8rem 0.6rem;
+    border: 1px solid $color-bg-2;
+    background: transparent;
+    color: $color-grey-dark-1;
+    cursor: pointer;
+    border-radius: 2px;
+
+    &.is-active,
+    &:hover {
+      background: $color-bg-2;
+      color: $color-grey-light-1;
+    }
+
+    &--primary {
+      background: $color-primary;
+      border-color: $color-primary;
+      color: $color-grey-light-1;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+
+      &:hover {
+        background: $color-primary-dark;
+      }
+    }
+  }
+
+  &__field {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 1.3rem;
+  }
+
+  &__check {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.3rem;
+  }
+
+  &__label {
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-secondary;
+    background: rgba($color-grey-light-1, 0.85);
+    padding: 0.2rem 0.7rem;
+    border-radius: 2px;
+    text-align: center;
+
+    span {
+      display: block;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: $color-grey-dark-2;
+    }
+  }
+
+  @media (max-width: 767px) {
+    &__stage {
+      inset: 9rem 1rem 30rem;
+    }
+
+    &__panel {
+      top: auto;
+      bottom: 1.6rem;
+      left: 1.6rem;
+      right: 1.6rem;
+      width: auto;
+    }
+  }
+}
+
+// Experiments: per-room vignettes (app/experiments/popty-rooms)
+.popty-rooms {
+  grid-column: full-start / full-end;
+  padding: 12rem 4rem 6rem;
+  font-size: inherit;
+  background: $color-grey-light-1;
+
+  &__head {
+    max-width: 124rem;
+    margin: 0 auto 4rem;
+  }
+
+  &__eyebrow {
+    font-size: 1.3rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $color-primary;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: 4.8rem;
+    line-height: 1.05;
+    color: $color-secondary;
+  }
+
+  &__grid {
+    max-width: 124rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 36rem), 1fr));
+    gap: 5rem 4rem;
+    align-items: end;
+  }
+
+  &__card {
+    display: grid;
+    justify-items: center;
+    gap: 1.6rem;
+
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      font-size: 1.6rem;
+      letter-spacing: 0.06em;
+      color: $color-grey-dark-1;
+    }
+  }
+}
+
+// Experiments: both floors in the vignette style (app/experiments/popty-house)
+.popty-rooms__house {
+  max-width: 124rem;
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+
+  svg {
+    max-width: min(100%, 90rem);
+    height: auto;
+  }
+}

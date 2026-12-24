@@ -10,12 +10,13 @@ $color-grey-light-2: #aaa;
 $color-grey-dark-1: #54483A;
 $color-grey-dark-2: #6D5D4B;
 
+$color-bg:          #f1f1ed;   // off-white page background (Tulum --bg)
 $color-bg-2: #8a968f;
 $color-bg-3: #d4d6ce;
 
 // FONT VARIABLES
-$font-primary: '__Karla_4e868f';
-$font-display: '__Cormorant_Upright_8a70bf';
+$font-primary: var(--font-karla), sans-serif;
+$font-display: var(--font-cormorant), serif;
 
 *,
 *::before,
@@ -31,6 +32,7 @@ html {
 }
 
 body {
+  background-color: $color-bg;
   font-family: $font-primary;
   color: $color-grey-dark-2;
   font-weight: 300;

@@ -1,0 +1,129 @@
+# Pentrebach Talum — Plan of Action
+
+Living plan for recreating https://pentrebach-cottages.webflow.io/ in Next.js.
+Update this file as work progresses: tick boxes, add notes, and keep the
+"Next up" pointer current so any session can pick up where the last left off.
+
+**Next up:** Phase 1 → Story / Welcome section
+
+---
+
+## Conventions (apply to every section)
+- Section markup inline in `app/page.tsx` unless it's reused or large → then `app/components/<Name>.tsx`
+- One SCSS partial per section in `styles/`, imported in `styles/main.scss`, BEM naming
+- Section spans `grid-column: full-start / full-end`; override base `padding` and set `font-size: inherit`
+- Layout with CSS Grid where possible
+- Download images from the Webflow CDN into `public/img/`, keeping CDN slug filenames
+  (base: `https://cdn.prod.website-files.com/66a8c4268dad82efb9a0bfe7/`). Rename any with `%20` / spaces.
+- Replace Tulum/Caribbean template copy with Welsh/Eryri equivalents as we go
+- Check at desktop, tablet (~768px) and mobile (~412px) before ticking off
+- Each section is its own commit
+
+## Homepage section order (Webflow reference)
+1. Header ✅
+2. Hero (incl. Y Popty card: title, £300 price, CTA, 3 features) ✅
+3. Intro (3 blocks: Sea Views / Our Properties / Activities) ✅
+4. Story / Welcome ("welcome to paradise", map image + vertical bg image)
+5. Amenities
+6. Pricing
+7. Reviews
+8. Logos ("As seen on")
+9. Location (distance cards) ✅
+10. Footer ✅
+
+---
+
+## Phase 1 — Remaining homepage sections
+
+### [ ] Story / Welcome  → `styles/_story.scss` (empty partial exists)
+- Eyebrow "welcome to paradise", heading (template: "Enjoy the Most Paradisiac Rental In the Caribbean" → rewrite for Eryri), body copy
+- Images: `Maps.png`, `Bg-vertical.jpg`; CTA "Access to the beach" → rewrite
+- Likely two-column: image collage + text
+
+### [ ] Amenities  → `styles/_amenities.scss` (new)
+- Eyebrow "AMENITIES", heading "Find the Best Amenities"
+- 3 image+text blocks (probably alternating): Amenities / Living / Luxury
+- Images: `Amenities-bg.jpg`, `Amenities.png`, `Amenities-2.png`, `Amenities-3.png`, `Icon-L.png`, `Icon-R.png`
+- Add `id="amenities"` so the Intro "learn more" link works
+
+### [ ] Pricing  → `styles/_homes.scss` (empty partial exists; rename to `_pricing.scss`?)
+- Eyebrow "Pricing", heading "Simple, transparent pricing"
+- 3-card grid, middle card has a "Popular!" badge, "Includes" list with check/cross icons, "Book now!" CTA
+- Images: `Hero-bg.jpg`, `check.png`, `cross (1).png` (rename)
+- Drive the cards from a data array (tier, price, features with included: bool)
+- **Decision needed:** template uses $199/$299/$599 usd and the hero uses £300 gbp. What are the real tiers/prices?
+- Add `id="pricing"` for the Intro "learn more" link
+
+### [ ] Reviews  → `styles/_reviews.scss` (new)
+- Heading "What People Say About Us", `Reviews.png` icon
+- 6 cards: quote, body, 5 stars (`Star.png`), 2 tag pills with icons, "Book today" CTA, `Reviews-bg.jpg`
+- Drive from a data array. Grid vs carousel still to decide (check the live site)
+- **Decision needed:** real reviews, or placeholder for now?
+
+### [ ] Logos  → `styles/_logos.scss` (new)
+- "As Seen on Exclusive Review Sites" + 3 logos (`Logo.png`, `Logo-2.png`, `Logo-3.png`)
+- Watch for filename clash with the existing footer `66a8c4268dad82efb9a0c13e_Logo.png`
+
+## Phase 2 — Fixes and polish
+- [ ] Hero mobile portrait (~412px): content runs off the bottom (see CLAUDE.md "Known issues")
+- [ ] Remove the empty `_sidebar.scss` / `_gallery.scss` and their imports if they aren't needed
+- [ ] Intro "Our Properties" learn-more link points to `#`; give it a real target
+- [ ] Wire up the header "Book Now!" button (Webflow has a booking modal: from/to dates + message)
+- [ ] Accessibility pass: alt text, heading order, focus states, colour contrast
+- [ ] Swap `<img>` for `next/image` where it helps
+- [ ] Set the page `<title>` and metadata
+
+## Phase 3 — Other pages (scope TBD)
+### [x] Y Popty cottage page → `app/popty/page.tsx`, content in `app/data/popty.ts`, `styles/_property.scss` + `styles/_gallery.scss`
+- Sections: photo hero, facts bar + price, overview, photo gallery (lightbox), room-by-room isometric drawings, amenities, booking enquiry
+- Styled from the Tulum style guide CSS (Karla 1.7rem body in #6e7a73, Cormorant headings, uppercase eyebrows, sage buttons)
+- Homepage hero "book today!" → `/popty#book`; Intro "Our Properties" → `/popty`
+- [ ] Owners to check the drafted copy, captions and amenities list (written from the photos)
+- [ ] Booking form isn't connected to anything (says so on submit); decide on email / booking service
+- [ ] Drawings are imported from `app/experiments/popty-svg/`; move to `app/components/` if they stay
+- [ ] Same page for Llaethdy (photos in `public/img/llaethdy/`) once Popty is signed off
+
+The Webflow nav links to: `/about-us`, `/faq`, `/blog`, `/contact-us`.
+Template-only pages (style guide, licensing, changelog, instructions, 401/404) are not needed.
+- [ ] Decide which pages are in scope
+- [ ] Contact / booking page (hero CTA currently links to `/contact`, which doesn't exist yet)
+
+## Experiments
+### [~] Isometric Ty Popty interior
+Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/floor_plan.png` (~90 px/m), then tidied by hand.
+
+- **SVG illustration (preferred style)**: branch `experiment/popty-iso-svg`, route `/experiments/popty-svg`
+  - No dependencies. Small isometric engine in `iso.ts` (projection, three-tone face shading, topological depth sort)
+  - `scene.tsx` turns the plan + furniture into boxes; floor decoration (planks, rugs, sunlight, shadows) drawn in plan space
+  - Controls: floor view, wall cut height, labels, plan-style tops, sunlight; export SVG / PNG
+  - URL params: `?view=ground|first|both&labels=0&tops=0&sun=0&cut=1.2`
+- **Per-room vignettes (closest to isometric.png)**: same branch, route `/experiments/popty-rooms`, static export `public/ty-popty-rooms.html`
+  - `rooms.tsx`: one cut-away per room, rotated so windows/fireplace/headboard sit on the two back walls; back walls drawn flat in their own plane (`wallMatrix`)
+  - Finishes from the photos in `public/img/popty/`: whitewash/plaster, brick inglenook + stove, stone patch, checker tiles, carpets/slate/oak floors, floral curtains, sash windows, beams, pictures
+  - Per room in the `ROOMS` array: rect, rotation, flooring, walls, curtains, decor, recesses (inglenook/alcove), `wallT`
+  - Photo mapping: interior35 (bunks) → Bedroom 1 (NW), interior36 → Bedroom 2, interior42 (fireplace) → Bedroom 3 (SE); confirmed by user
+  - Artifact: https://claude.ai/artifact/D7X2QWy4aqiVFPQyREdgfQ (private)
+- **Both floors in the vignette style**: route `/experiments/popty-house`, `house.tsx`
+  - Each floor is a whole-floor `RoomDef` (rot 1: back walls = south with inglenook + west with windows) rendered by `RoomLayer`; inner walls cut at 1.0 m, front walls at 0.35 m, first floor lifted 7.2 m
+  - `adjust` drops parts left floating by the cut walls and cuts the main stair at 1.3 m
+  - Also at the top of `public/ty-popty-rooms.html` (builder takes the house DOM dump as a third argument)
+- **Three.js version (banked)**: branch `experiment/popty-iso-threejs`, route `/experiments/popty-iso`
+- NW ground-floor stair = open pine staircase behind the dining table (photo interior39)
+- To do: the conservatory cottage, decide where on the site it goes
+
+## Open questions
+- Real pricing tiers and currency
+- Real review content
+- Which secondary pages to build
+- Booking: modal, contact form, or external booking service?
+
+---
+
+## Log
+- **2026-12-24** — Site background changed from white to the template's off-white #f1f1ed (`$color-bg`).
+- **2026-12-24** — Popty page: price, facts and book button moved into the hero (homepage style); separate facts bar removed.
+- **2026-12-24** — Y Popty page built; fonts now wired via next/font CSS variables (were falling back to Times).
+- **2026-12-24** — Both-floors exploded view in the vignette style; bedroom layouts corrected (bunks NW, double with fireplace SE).
+- **2026-12-24** — Room vignettes restyled from the cottage photos.
+- **2026-12-24** — Isometric Ty Popty experiment started (see Experiments).
+- **2026-12-24** — Plan created. Header, Hero, Intro, Location, Footer were already done (last commit 2026-04-18).

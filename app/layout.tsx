@@ -4,7 +4,7 @@ import "../styles/main.scss";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-//TODO: How do we make the classname available to use in scss - atm I need to get it by looking at web code style, also how this is specified
+// Fonts are exposed as CSS variables on <html> and used from SCSS via $font-primary / $font-display
 const cormorant = Cormorant_Upright({
   subsets: ["latin"],
   weight: "400",
@@ -14,7 +14,9 @@ const cormorant = Cormorant_Upright({
 
 const karla = Karla({
   subsets: ["latin"],
-})
+  variable: '--font-karla',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -27,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${karla.variable} ${cormorant.variable}`}>
       <body className="container">
         <Header />
         {children}
