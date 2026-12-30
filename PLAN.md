@@ -4,7 +4,7 @@ Living plan for recreating https://pentrebach-cottages.webflow.io/ in Next.js.
 Update this file as work progresses: tick boxes, add notes, and keep the
 "Next up" pointer current so any session can pick up where the last left off.
 
-**Next up:** decide About / Blog scope; Pricing / Reviews once real content arrives; hosting, then decide About / Blog scope; Pricing / Reviews once real content arrives
+**Next up:** custom domain `new.pentrebach.com` on Firebase Hosting (DNS records at the registrar); then decide About / Blog scope, then decide About / Blog scope; Pricing / Reviews once real content arrives
 
 ---
 
@@ -128,7 +128,13 @@ Template-only pages (style guide, licensing, changelog, instructions, 401/404) a
 - CloudFront in front of a private S3 bucket (REST origin with OAC) does **not** do that: it needs a small CloudFront Function that appends `index.html` to paths ending in `/` (and adds `/` to extensionless paths)
 - Build-time env: `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` (Formspree URL; public, safe to commit to CI config)
 - [x] Experiments out of the build: their pages are `page.dev.tsx` (only routes in `next dev`, via `pageExtensions` in `next.config.js`); the floor plan, example and standalone HTML drawings moved from `public/` to `reference/` (not served)
-- [ ] Hosting choice (GCS vs S3 + CloudFront), domain, HTTPS, CI deploy
+- [x] Hosting: **Firebase Hosting** (Google's static hosting; HTTPS + CDN included, free Spark plan), chosen over a bare GCS bucket because a bucket can't do HTTPS on a custom domain without a paid load balancer
+  - Google Cloud project `pentrebach`; Firebase added 2026-12-30. Use the owner's own Google account for the Firebase CLI, and check gcloud/firebase aren't pointed at an unrelated project
+  - Live at https://pentrebach.web.app. Config: `firebase.json` (serves `out/`, trailing slashes, caching: pages revalidate, `/img` 1 week, `/_next/static` 1 year) and `.firebaserc`
+  - Deploy: `pnpm release` (build + `firebase-tools deploy` via npx). The script sets `NODE_USE_SYSTEM_CA=1` so Node trusts the OS certificate store (needed on networks that inspect HTTPS; harmless elsewhere)
+- [ ] Custom domain: add `new.pentrebach.com` in Firebase console → Hosting → Add custom domain, put its DNS records at the registrar; later move `pentrebach.com`
+- [ ] CI deploy (GitHub Action `FirebaseExtended/action-hosting-deploy` with a service account), optional
+- [ ] pentrebach.web.app is public and indexable while copy is still draft. Add `noindex` until launch?
 
 ## Experiments
 ### [~] Isometric Ty Popty interior
@@ -162,6 +168,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `reference/
 ---
 
 ## Log
+- **2026-12-30** — First deploy to Firebase Hosting: https://pentrebach.web.app
 - **2026-12-30** — Responsive images: WebP widths made at build time, browser picks by screen width and density.
 - **2026-12-30** — Pre-launch tidy: hero card from Popty data, site title/description, experiments out of the build.
 - **2026-12-30** — Footer logo: template "Tulum" logo replaced with a text version of the Pentre Bach wordmark (`Wordmark.tsx`).
