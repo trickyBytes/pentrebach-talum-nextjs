@@ -132,9 +132,9 @@ Template-only pages (style guide, licensing, changelog, instructions, 401/404) a
   - Google Cloud project `pentrebach`; Firebase added 2026-12-30. Use the owner's own Google account for the Firebase CLI, and check gcloud/firebase aren't pointed at an unrelated project
   - Live at https://pentrebach.web.app. Config: `firebase.json` (serves `out/`, trailing slashes, caching: pages revalidate, `/img` 1 week, `/_next/static` 1 year) and `.firebaserc`
   - Deploy: `pnpm release` (build + `firebase-tools deploy` via npx). The script sets `NODE_USE_SYSTEM_CA=1` so Node trusts the OS certificate store (needed on networks that inspect HTTPS; harmless elsewhere)
-- [ ] Custom domain: add `new.pentrebach.com` in Firebase console → Hosting → Add custom domain, put its DNS records at the registrar; later move `pentrebach.com`
+- [ ] Custom domain: add `new.pentrebach.com` in Firebase console → Hosting → Add custom domain, put its DNS records in GoDaddy (registrar and DNS for pentrebach.com, nameservers ns07/ns08.domaincontrol.com); later move `pentrebach.com` and `www` (both currently point at the old site's server)
 - [ ] CI deploy (GitHub Action `FirebaseExtended/action-hosting-deploy` with a service account), optional
-- [ ] pentrebach.web.app is public and indexable while copy is still draft. Add `noindex` until launch?
+- [x] Search engines blocked until launch: every page has `noindex, nofollow` (`app/layout.tsx`). **At launch:** build with `NEXT_PUBLIC_ALLOW_INDEXING=true` (e.g. in the release script) to remove it
 
 ## Experiments
 ### [~] Isometric Ty Popty interior
