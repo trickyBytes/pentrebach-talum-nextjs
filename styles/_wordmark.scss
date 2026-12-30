@@ -1,0 +1,29 @@
+// Pentre Bach wordmark (app/components/Wordmark.tsx). Everything is in em, so
+// set font-size on .wordmark to size it; colour comes from the parent.
+.wordmark {
+    display: inline-grid;
+    justify-items: center;
+    font-family: $font-primary;
+    font-size: 2rem;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &__name {
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        margin-right: -0.14em; // letter-spacing adds space after the last letter
+    }
+
+    &__sub {
+        justify-self: stretch;
+        text-align: center;
+        margin-top: 0.4em;
+        padding-top: 0.45em;
+        border-top: 1px solid currentColor;
+        font-size: 0.5em;
+        font-weight: 400;
+        letter-spacing: 0.12em;
+        opacity: 0.85;
+    }
+}

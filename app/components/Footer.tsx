@@ -1,3 +1,5 @@
+import Wordmark from './Wordmark';
+
 const footerLinks = [
     { label: 'Home',       href: '/'        },
     { label: 'About Us',   href: '/about'   },
@@ -10,12 +12,8 @@ export default function Footer() {
     return (
         <footer className="footer">
             <div className="footer__inner">
-                <a href="/" className="footer__logo">
-                    <img
-                        src="/img/66a8c4268dad82efb9a0c13e_Logo.png"
-                        alt="Pentrebach Cottages"
-                        width={120}
-                    />
+                <a href="/" className="footer__logo" aria-label="Pentre Bach Holiday Cottages, home">
+                    <Wordmark />
                 </a>
                 <nav className="footer__nav">
                     {footerLinks.map(({ label, href }) => (

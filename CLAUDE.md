@@ -80,8 +80,8 @@ slugs. One rename done: `66a8c4268dad82efb9a0c13e_Logo%20(1).png` →
 | File | Used in |
 |------|---------|
 | `66a8d6ba4ae614fdfb196d56_main3.jpg` | Hero background |
-| `66a8c7937c866a2d20f76479_nav_logo.png` | Header logo |
-| `66a8c4268dad82efb9a0c13e_Logo.png` | Footer logo |
+| `66a8c7937c866a2d20f76479_nav_logo.png` | Unused (original header logo; header and footer now use the text `Wordmark` component) |
+| `66a8c4268dad82efb9a0c13e_Logo.png` | Unused (template "Tulum" logo; footer now uses the text `Wordmark` component, `styles/_wordmark.scss`) |
 | `66a8c4268dad82efb9a0c0c5_Shade.png` | Intro section background decoration |
 | `66a8c4268dad82efb9a0c0a3_Intro-2.png` etc. | Intro item icons |
 | `66a8c4268dad82efb9a0c08e_Hero-1.png` etc. | Hero feature icons |

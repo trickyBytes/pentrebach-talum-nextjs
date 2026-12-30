@@ -19,6 +19,15 @@
         align-items: center;
         text-decoration: none;
         flex-shrink: 0;
+        color: $color-grey-light-1;
+
+        .wordmark {
+            font-size: 2.6rem;
+        }
+
+        &:hover {
+            color: #fff;
+        }
     }
 
     &__nav {

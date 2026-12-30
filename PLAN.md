@@ -4,7 +4,7 @@ Living plan for recreating https://pentrebach-cottages.webflow.io/ in Next.js.
 Update this file as work progresses: tick boxes, add notes, and keep the
 "Next up" pointer current so any session can pick up where the last left off.
 
-**Next up:** pre-launch tidy (footer logo, page metadata, drop experiments from the build), then decide About / Blog scope; Pricing / Reviews once real content arrives
+**Next up:** pre-launch tidy (page metadata, drop experiments from the build), then decide About / Blog scope; Pricing / Reviews once real content arrives
 
 ---
 
@@ -75,6 +75,9 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 - Watch for filename clash with the existing footer `66a8c4268dad82efb9a0c13e_Logo.png`
 
 ## Phase 2 — Fixes and polish
+- [x] Footer logo → `app/components/Wordmark.tsx` (text wordmark, sharp at any size, takes its colour from the parent)
+- [x] Header logo → `Wordmark` too, same size as the footer (2.6rem, 2.2rem on phones)
+- [ ] Homepage hero features still have template copy: "Mountain View / 3 Bedrooms", "Concierge / 24 hours" (Popty facts are sleeps 6, 1 bathroom, wood stove)
 - [ ] Hero mobile portrait (~412px): content runs off the bottom (see CLAUDE.md "Known issues")
 - [ ] Remove the empty `_sidebar.scss` (and `_homes.scss` if Pricing gets its own partial) and their imports; `_gallery.scss` is now used
 - [x] Intro "Our Properties" learn-more link → `#cottages`
@@ -155,6 +158,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 ---
 
 ## Log
+- **2026-12-30** — Footer logo: template "Tulum" logo replaced with a text version of the Pentre Bach wordmark (`Wordmark.tsx`).
 - **2026-12-30** — FAQ page from the old site's questions.
 - **2026-12-24** — Static export set up for GCS / S3 hosting; contact form posts to Formspree (endpoint from env, mailto fallback).
 - **2026-12-24** — Contact page with mailto form, contact cards, directions and map.

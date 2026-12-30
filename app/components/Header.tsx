@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Wordmark from './Wordmark';
 
 const navLinks = [
     { label: 'About Us',   href: '/about'   },
@@ -15,8 +16,8 @@ export default function Header() {
     return (
         <header className="header">
             <div className="header__inner">
-                <a href="/" className="header__logo">
-                    <img src="/img/66a8c7937c866a2d20f76479_nav_logo.png" width={96} alt="Pentrebach Cottages" />
+                <a href="/" className="header__logo" aria-label="Pentre Bach Holiday Cottages, home">
+                    <Wordmark />
                 </a>
                 <nav className="header__nav">
                     {navLinks.map(({ label, href }) => (

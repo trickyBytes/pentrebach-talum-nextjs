@@ -21,6 +21,16 @@
         align-items: center;
         text-decoration: none;
         margin-right: auto;
+        color: $color-secondary;
+
+        // Same size as the footer logo; a little smaller on phones
+        .wordmark {
+            font-size: 2.6rem;
+
+            @media (max-width: 480px) {
+                font-size: 2.2rem;
+            }
+        }
     }
 
     &__nav {
