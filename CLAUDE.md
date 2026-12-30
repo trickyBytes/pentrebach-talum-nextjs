@@ -51,6 +51,7 @@ $font-display:  var(--font-cormorant), serif;
 | Cottages available | `app/components/CottagesAvailable.tsx` | `styles/_cottages.scss` |
 | The grounds | `app/components/Grounds.tsx` | `styles/_grounds.scss` |
 | Cottage pages | `app/components/CottagePage.tsx`, data in `app/data/` (`/popty`, `/llaethdy`) | `styles/_property.scss`, `styles/_gallery.scss` |
+| FAQ | `app/faq/page.tsx`, content `app/data/faq.ts` | `styles/_faq.scss` |
 | Contact | `app/contact/page.tsx`, `app/components/ContactForm.tsx`, `app/data/contact.ts` | `styles/_contact.scss` |
 | Booking (Smoobu embed) | `app/book/page.tsx`, `app/components/SmoobuBooking.tsx`, config `app/data/booking.ts` | `styles/_book.scss` |
 | Footer    | `app/components/Footer.tsx` + `layout.tsx` | `styles/_footer.scss` |

@@ -192,6 +192,7 @@
 // "Getting here": directions from the old site, with a map
 .arrival {
     @extend %property-section;
+    scroll-margin-top: 8rem; // fixed header, for /contact/#directions links
     background-color: $color-bg-3;
 
     &__inner {

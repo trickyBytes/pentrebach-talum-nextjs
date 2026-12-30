@@ -1,0 +1,201 @@
+// FAQ page (app/faq/page.tsx). Uses the property page tokens and placeholders
+// from _property.scss, so it is imported after it.
+
+// Pill button in the inner page hero (shared by any page using .page-hero)
+.page-hero__button {
+    @extend %property-pill;
+    margin-top: 2.4rem;
+    border: 1px solid #6a786f;
+    background-color: #6a786f; // darker sage: white text passes contrast
+    color: #fff;
+
+    &:hover,
+    &:focus-visible {
+        background-color: transparent;
+        color: $color-grey-dark-1;
+    }
+}
+
+.faq {
+    @extend %property-section;
+    padding: 8rem 0 10rem;
+
+    &__inner {
+        max-width: 104rem;
+        margin: 0 auto;
+        padding: 0 2.5rem;
+        display: grid;
+        gap: 7rem;
+    }
+
+    // Group title on the left, questions on the right
+    &__group {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+        gap: 4rem;
+        align-items: start;
+    }
+
+    &__group-title {
+        font-family: $font-display;
+        font-weight: 400;
+        font-size: 3.2rem;
+        line-height: 3.6rem;
+        color: $color-secondary;
+        position: sticky;
+        top: 11rem; // below the fixed header
+    }
+
+    &__items {
+        border-top: 1px solid $property-lines;
+    }
+
+    &__item {
+        border-bottom: 1px solid $property-lines;
+    }
+
+    &__question {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: center;
+        padding: 2.2rem 0;
+        cursor: pointer;
+        list-style: none;
+        font-family: $font-display;
+        font-size: 2.4rem;
+        line-height: 3rem;
+        color: $color-secondary;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:hover {
+            color: $color-grey-dark-2;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-bg-2;
+            outline-offset: 4px;
+        }
+    }
+
+    // Plus that turns into a minus when open
+    &__icon {
+        position: relative;
+        width: 1.6rem;
+        height: 1.6rem;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1.5px;
+            background-color: currentColor;
+            transition: transform 0.25s ease;
+        }
+
+        &::after {
+            transform: rotate(90deg);
+        }
+    }
+
+    &__item[open] &__icon::after {
+        transform: rotate(0deg);
+    }
+
+    &__answer {
+        padding: 0 4rem 2.6rem 0;
+        font-size: 1.7rem;
+        line-height: 2.6rem;
+        color: $property-text;
+    }
+
+    &__link {
+        display: inline-block;
+        margin-top: 1.2rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: $color-grey-dark-1;
+        text-underline-offset: 0.4rem;
+
+        &:hover {
+            color: $color-grey-dark-2;
+        }
+    }
+
+    @media (max-width: 767px) {
+        padding: 5rem 0 7rem;
+
+        &__inner {
+            padding: 0 1.2rem;
+            gap: 5rem;
+        }
+
+        &__group {
+            grid-template-columns: 1fr;
+            gap: 1.6rem;
+        }
+
+        &__group-title {
+            position: static;
+            font-size: 2.8rem;
+        }
+
+        &__question {
+            font-size: 2.1rem;
+            line-height: 2.6rem;
+            padding: 1.8rem 0;
+        }
+
+        &__answer {
+            padding-right: 0;
+        }
+    }
+}
+
+.faq-cta {
+    @extend %property-section;
+    background-color: $color-bg-3;
+    text-align: center;
+
+    &__inner {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 0 2.5rem;
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-weight: 400;
+        font-size: 4rem;
+        line-height: 4.2rem;
+        color: $color-secondary;
+    }
+
+    &__text {
+        margin-top: 1.2rem;
+        font-size: 1.7rem;
+        line-height: 2.5rem;
+        color: $property-text;
+    }
+
+    &__button {
+        @extend .page-hero__button;
+    }
+
+    @media (max-width: 767px) {
+        padding: 6rem 0;
+
+        &__title {
+            font-size: 3.2rem;
+            line-height: 3.4rem;
+        }
+    }
+}

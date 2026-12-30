@@ -4,7 +4,7 @@ Living plan for recreating https://pentrebach-cottages.webflow.io/ in Next.js.
 Update this file as work progresses: tick boxes, add notes, and keep the
 "Next up" pointer current so any session can pick up where the last left off.
 
-**Next up:** FAQ page (linked from the booking and contact pages), then Pricing / Reviews once real content arrives
+**Next up:** pre-launch tidy (footer logo, page metadata, drop experiments from the build), then decide About / Blog scope; Pricing / Reviews once real content arrives
 
 ---
 
@@ -108,7 +108,9 @@ Template-only pages (style guide, licensing, changelog, instructions, 401/404) a
 - [x] Contact page → `app/contact/page.tsx`, `app/components/ContactForm.tsx`, details in `app/data/contact.ts`, `styles/_contact.scss`: form, contact cards (email, address, book, FAQ), directions by car/train from the old site, Google map
 - [ ] Contact form posts to Formspree (static site, so no server route). **To switch it on:** create a Formspree form sending to the owners' inbox, then build with `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT=https://formspree.io/f/<id>`. Until then the form opens the visitor's email app (mailto)
 - [ ] No phone number on the contact page (the old site only gives mobiles in the T&Cs, for the fire alarm). Add one?
-- [ ] FAQ page (`/faq` is linked from booking and contact)
+- [x] FAQ page → `app/faq/page.tsx`, questions in `app/data/faq.ts`, `styles/_faq.scss`: 11 questions from the old `faqs.html` in 3 groups (Booking / Your stay / Getting here), native `<details>` accordions, FAQPage structured data, "Still have a question?" band
+- [ ] Owners to check the FAQ figures are still right (£60 deposit, £20 per dog, shop and pub hours)
+- [ ] Terms and conditions page: the FAQ deposit answer mentions them; old site has `terms-and-conditions.html`
 - Bell tents (old site's `book_bell.html`): not wanted on the new site (user)
 - Smoobu takes payment, so booking copy says "book and pay online"
 
@@ -153,6 +155,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 ---
 
 ## Log
+- **2026-12-30** — FAQ page from the old site's questions.
 - **2026-12-24** — Static export set up for GCS / S3 hosting; contact form posts to Formspree (endpoint from env, mailto fallback).
 - **2026-12-24** — Contact page with mailto form, contact cards, directions and map.
 - **2026-12-24** — Bookings: Smoobu booking tool embedded on `/book` and both cottage pages, replacing the enquiry form.
