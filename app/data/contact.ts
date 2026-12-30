@@ -1,7 +1,7 @@
 /** Contact details, from the current site's contact page. */
 export const CONTACT = {
     email: 'cottages@pentrebach.com',
-    address: ['Pentre Bach Holiday Cottages', 'Llwyngwril', 'Gwynedd', 'LL37 2JU'],
+    address: ['Pentrebach Holiday Cottages', 'Llwyngwril', 'Gwynedd', 'LL37 2JU'],
     /** Google Maps directions from wherever the visitor is. */
     directions: 'https://www.google.com/maps/dir/?api=1&destination=52.665217,-4.085564',
     /** Keyless Google Maps embed centred on the cottages. */

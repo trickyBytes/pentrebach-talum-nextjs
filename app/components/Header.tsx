@@ -16,7 +16,7 @@ export default function Header() {
     return (
         <header className="header">
             <div className="header__inner">
-                <a href="/" className="header__logo" aria-label="Pentre Bach Holiday Cottages, home">
+                <a href="/" className="header__logo" aria-label="Pentrebach Holiday Cottages, home">
                     <Wordmark />
                 </a>
                 <nav className="header__nav">

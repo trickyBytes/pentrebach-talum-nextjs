@@ -2,7 +2,7 @@
  * Content for the Llaethdy cottage page.
  *
  * Sleeps 4 and the price (same as Y Popty) were confirmed by the owners. Room
- * layout is from public/floor_plan.png (right-hand plans). Descriptions, captions
+ * layout is from reference/floor_plan.png (right-hand plans). Descriptions, captions
  * and the amenities list are drafted from the photos in public/img/llaethdy and
  * should be checked by the owners before going live.
  */

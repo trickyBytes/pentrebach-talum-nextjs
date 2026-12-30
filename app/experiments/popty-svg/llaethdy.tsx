@@ -1,7 +1,7 @@
 /**
  * Llaethdy: plan, furniture and room vignettes, drawn with the same engine as Ty Popty.
  *
- * Geometry is traced from the right-hand plans in public/floor_plan.png (90 px per
+ * Geometry is traced from the right-hand plans in reference/floor_plan.png (90 px per
  * metre, checked against the labelled conservatory, Bedroom 1 and Bedroom 2).
  * Plan coordinates as for Ty Popty: x west→east, z north→south, in metres.
  *  - Ground floor origin: north-west corner of the conservatory's bounding box, so

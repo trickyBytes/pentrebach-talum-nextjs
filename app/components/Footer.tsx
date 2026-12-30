@@ -12,7 +12,7 @@ export default function Footer() {
     return (
         <footer className="footer">
             <div className="footer__inner">
-                <a href="/" className="footer__logo" aria-label="Pentre Bach Holiday Cottages, home">
+                <a href="/" className="footer__logo" aria-label="Pentrebach Holiday Cottages, home">
                     <Wordmark />
                 </a>
                 <nav className="footer__nav">

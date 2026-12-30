@@ -12,6 +12,7 @@ Welsh coastal property rental site. Main property: **Y Popty** cottage, Eryri (S
 - pnpm
 - **Static export** (`output: 'export'` in `next.config.js`): no API routes, server actions, middleware or image optimisation. Anything dynamic (booking, contact form) goes through a third-party service from the browser. `next build` → `out/`
 - Don't run `next build` while `next dev` is running: they share `.next/`
+- Experiment routes live in `app/experiments/*/page.dev.tsx`: served by `next dev` only, never built. Reference files (floor plan, isometric example, standalone HTML drawings) are in `reference/`, not `public/`
 - Dev server runs on **port 3001** (not 3000 — 3000 is taken by something else)
 
 ## Architecture

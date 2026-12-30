@@ -1,34 +1,30 @@
 import CottagesAvailable from './components/CottagesAvailable';
 import Grounds from './components/Grounds';
 import Story from './components/Story';
+import { popty } from './data/popty';
 
 export default function Home() {
     return (
         <>
             <section className="hero">
                 <div className="hero__content">
-                    <h1 className="hero__title">Y Popty</h1>
+                    {/* Y Popty card: same name, price and facts as its own page (app/data/popty.ts) */}
+                    <h1 className="hero__title">{popty.name}</h1>
                     <div className="hero__price-row">
                         <div className="hero__price-container">
-                            <span className="hero__price">£300</span>
-                            <span className="hero__currency">gbp</span>
+                            <span className="hero__price">{popty.price.amount}</span>
+                            <span className="hero__currency">{popty.price.currency}</span>
                         </div>
-                        <a href="/popty#book" className="hero__button">book today!</a>
+                        <a href="/popty/#book" className="hero__button">book today!</a>
                     </div>
-                    <p className="hero__subtitle">Weekend, 3 nights, Friday to Monday</p>
+                    <p className="hero__subtitle">{popty.price.period}</p>
                     <div className="hero__features">
-                        <div className="hero__feature">
-                            <img src="/img/66a8c4268dad82efb9a0c08e_Hero-1.png" alt="" width={50} className="hero__feature-icon" />
-                            <div className="hero__feature-text">Mountain View<br />3 Bedrooms</div>
-                        </div>
-                        <div className="hero__feature">
-                            <img src="/img/66a8c4268dad82efb9a0c0a4_Hero-2.png" alt="" width={50} className="hero__feature-icon" />
-                            <div className="hero__feature-text">1 Bathroom</div>
-                        </div>
-                        <div className="hero__feature hero__feature--last">
-                            <img src="/img/66a8c4268dad82efb9a0c09b_Hero-3.png" alt="" width={43} className="hero__feature-icon" />
-                            <div className="hero__feature-text">Concierge<br />24 hours</div>
-                        </div>
+                        {popty.facts.map((f, i) => (
+                            <div key={f.label} className={`hero__feature${i === popty.facts.length - 1 ? ' hero__feature--last' : ''}`}>
+                                <img src={f.icon} alt="" width={i === 2 ? 43 : 50} className="hero__feature-icon" />
+                                <div className="hero__feature-text">{f.label}<br />{f.detail}</div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>

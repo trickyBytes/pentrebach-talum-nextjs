@@ -4,7 +4,7 @@ import { CONTACT } from '../data/contact';
 
 export const metadata: Metadata = {
     title: 'Contact us | Pentrebach Cottages',
-    description: 'Get in touch about Y Popty and Llaethdy, and find your way to Pentre Bach in Llwyngwril.',
+    description: 'Get in touch about Y Popty and Llaethdy, and find your way to Pentrebach in Llwyngwril.',
 };
 
 export default function ContactPage() {
@@ -56,16 +56,16 @@ export default function ContactPage() {
                 <div className="arrival__inner">
                     <div className="arrival__text">
                         <p className="property__eyebrow">Getting here</p>
-                        <h2 className="arrival__title">Finding Pentre Bach</h2>
+                        <h2 className="arrival__title">Finding Pentrebach</h2>
 
                         <h3 className="arrival__subtitle">By car</h3>
                         <p>
-                            The entrance to Pentre Bach is on the sea side of the road, 40 metres south of the stone
+                            The entrance to Pentrebach is on the sea side of the road, 40 metres south of the stone
                             bridge in the centre of Llwyngwril, on the A493 between Dolgellau and Tywyn.
                         </p>
                         <p>
                             If you&rsquo;re using a sat nav, our postcode is LL37 2JU, but don&rsquo;t leave the A493
-                            until you see our sign, &lsquo;Pentre Bach Holiday Cottages&rsquo;, at the entrance to our drive.
+                            until you see our sign, &lsquo;Pentre Bach Holiday Cottages&rsquo;{/* wording as on the sign */}, at the entrance to our drive.
                         </p>
 
                         <h3 className="arrival__subtitle">By train</h3>
@@ -79,7 +79,7 @@ export default function ContactPage() {
                     <div className="arrival__map">
                         <iframe
                             src={CONTACT.mapEmbed}
-                            title="Map showing Pentre Bach Holiday Cottages in Llwyngwril"
+                            title="Map showing Pentrebach Holiday Cottages in Llwyngwril"
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
                         />

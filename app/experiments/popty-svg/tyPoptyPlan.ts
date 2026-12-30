@@ -1,5 +1,5 @@
 /**
- * Ty Popty geometry, traced from public/floor_plan.png (left-hand column).
+ * Ty Popty geometry, traced from reference/floor_plan.png (left-hand column).
  *
  * Units are metres. Plan coordinates: x runs west→east, z runs north→south,
  * origin at the north-west exterior corner. Scale was derived from the

@@ -4,7 +4,7 @@ Living plan for recreating https://pentrebach-cottages.webflow.io/ in Next.js.
 Update this file as work progresses: tick boxes, add notes, and keep the
 "Next up" pointer current so any session can pick up where the last left off.
 
-**Next up:** pre-launch tidy (page metadata, drop experiments from the build), then decide About / Blog scope; Pricing / Reviews once real content arrives
+**Next up:** image optimisation (photos are full-size originals), then decide About / Blog scope, then decide About / Blog scope; Pricing / Reviews once real content arrives
 
 ---
 
@@ -77,14 +77,17 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 ## Phase 2 — Fixes and polish
 - [x] Footer logo → `app/components/Wordmark.tsx` (text wordmark, sharp at any size, takes its colour from the parent)
 - [x] Header logo → `Wordmark` too, same size as the footer (2.6rem, 2.2rem on phones)
-- [ ] Homepage hero features still have template copy: "Mountain View / 3 Bedrooms", "Concierge / 24 hours" (Popty facts are sleeps 6, 1 bathroom, wood stove)
+- [x] Homepage hero card now reads Popty's name, price and facts from `app/data/popty.ts` (was template copy: "Mountain View", "Concierge 24 hours")
+- [ ] **Image optimisation** (before launch): `out/` is 61 MB, 58 MB of it photos at full size (1.5–3.7 MB each) because a static export can't resize. Add a build step (e.g. sharp) that writes resized WebP/AVIF in a few widths, and serve them with `srcset`
+- [x] Name is one word, **Pentrebach** (user: Welsh "pentre" village + "bach" small; one word preferred), including the logo. Exception: the contact directions quote the drive sign as 'Pentre Bach Holiday Cottages'. Check what the sign says
+- [ ] Social preview image: needs `metadataBase` (the live domain) and an `openGraph.images` photo
 - [ ] Hero mobile portrait (~412px): content runs off the bottom (see CLAUDE.md "Known issues")
 - [ ] Remove the empty `_sidebar.scss` (and `_homes.scss` if Pricing gets its own partial) and their imports; `_gallery.scss` is now used
 - [x] Intro "Our Properties" learn-more link → `#cottages`
 - [x] Header "Book Now!" → `/book` (Smoobu booking tool, see Phase 3)
 - [ ] Accessibility pass: alt text, heading order, focus states, colour contrast
 - [ ] Swap `<img>` for `next/image` where it helps
-- [ ] Set the page `<title>` and metadata
+- [x] Page titles and descriptions: site default / homepage in `app/layout.tsx` (was "Create Next App"); every page sets its own
 
 ## Phase 3 — Other pages (scope TBD)
 ### [x] Y Popty cottage page → `app/popty/page.tsx`, content in `app/data/popty.ts`, `styles/_property.scss` + `styles/_gallery.scss`
@@ -99,7 +102,7 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 
 ### [x] Llaethdy cottage page → `app/llaethdy/page.tsx`, content in `app/data/llaethdy.ts`
 - Sleeps 4 (double upstairs + bunk room), same £300 weekend price as Popty (confirmed by user)
-- Room vignettes from the right-hand plans in `public/floor_plan.png`: `app/experiments/popty-svg/llaethdy.tsx` (plan, furniture from the photos, `LLAETHDY_ROOMS`)
+- Room vignettes from the right-hand plans in `reference/floor_plan.png`: `app/experiments/popty-svg/llaethdy.tsx` (plan, furniture from the photos, `LLAETHDY_ROOMS`)
 - [ ] Owners to check the drafted copy, captions and amenities
 - [ ] No whole-house drawing yet: the footprint isn't a rectangle (conservatory bay to the north, bathroom out to the south) and the first floor only covers the west part; `RoomLayer` needs floor outlines first
 - Linked from the homepage "Cottages available" section
@@ -123,19 +126,19 @@ Template-only pages (style guide, licensing, changelog, instructions, 401/404) a
 - GCS website bucket, or S3 *website endpoint*, resolves `/contact/` → `contact/index.html` and redirects `/contact` → `/contact/` on its own
 - CloudFront in front of a private S3 bucket (REST origin with OAC) does **not** do that: it needs a small CloudFront Function that appends `index.html` to paths ending in `/` (and adds `/` to extensionless paths)
 - Build-time env: `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` (Formspree URL; public, safe to commit to CI config)
-- [ ] `public/` still holds experiment files that get uploaded too (`floor_plan.png`, `isomteric.png`, `ty-popty-*.html`, `/experiments/*` pages): drop them from the deploy before going live
+- [x] Experiments out of the build: their pages are `page.dev.tsx` (only routes in `next dev`, via `pageExtensions` in `next.config.js`); the floor plan, example and standalone HTML drawings moved from `public/` to `reference/` (not served)
 - [ ] Hosting choice (GCS vs S3 + CloudFront), domain, HTTPS, CI deploy
 
 ## Experiments
 ### [~] Isometric Ty Popty interior
-Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/floor_plan.png` (~90 px/m), then tidied by hand.
+Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `reference/floor_plan.png` (~90 px/m), then tidied by hand.
 
 - **SVG illustration (preferred style)**: branch `experiment/popty-iso-svg`, route `/experiments/popty-svg`
   - No dependencies. Small isometric engine in `iso.ts` (projection, three-tone face shading, topological depth sort)
   - `scene.tsx` turns the plan + furniture into boxes; floor decoration (planks, rugs, sunlight, shadows) drawn in plan space
   - Controls: floor view, wall cut height, labels, plan-style tops, sunlight; export SVG / PNG
   - URL params: `?view=ground|first|both&labels=0&tops=0&sun=0&cut=1.2`
-- **Per-room vignettes (closest to isometric.png)**: same branch, route `/experiments/popty-rooms`, static export `public/ty-popty-rooms.html`
+- **Per-room vignettes (closest to isometric.png)**: same branch, route `/experiments/popty-rooms`, static export `reference/ty-popty-rooms.html`
   - `rooms.tsx`: one cut-away per room, rotated so windows/fireplace/headboard sit on the two back walls; back walls drawn flat in their own plane (`wallMatrix`)
   - Finishes from the photos in `public/img/popty/`: whitewash/plaster, brick inglenook + stove, stone patch, checker tiles, carpets/slate/oak floors, floral curtains, sash windows, beams, pictures
   - Per room in the `ROOMS` array: rect, rotation, flooring, walls, curtains, decor, recesses (inglenook/alcove), `wallT`
@@ -144,7 +147,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 - **Both floors in the vignette style**: route `/experiments/popty-house`, `house.tsx`
   - Each floor is a whole-floor `RoomDef` (rot 1: back walls = south with inglenook + west with windows) rendered by `RoomLayer`; inner walls cut at 1.0 m, front walls at 0.35 m, first floor lifted 7.2 m
   - `adjust` drops parts left floating by the cut walls and cuts the main stair at 1.3 m
-  - Also at the top of `public/ty-popty-rooms.html` (builder takes the house DOM dump as a third argument)
+  - Also at the top of `reference/ty-popty-rooms.html` (builder takes the house DOM dump as a third argument)
 - **Three.js version (banked)**: branch `experiment/popty-iso-threejs`, route `/experiments/popty-iso`
 - NW ground-floor stair = open pine staircase behind the dining table (photo interior39)
 - Llaethdy uses the same engine: `RoomDef.source` points a vignette at another plan + furniture; `Opening.at` gives a wall's inner face for non-rectangular plans; `glazed` draws conservatory glazing over a stone dwarf wall; new floors `greywood`, `terracotta`
@@ -158,6 +161,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `public/flo
 ---
 
 ## Log
+- **2026-12-30** — Pre-launch tidy: hero card from Popty data, site title/description, experiments out of the build.
 - **2026-12-30** — Footer logo: template "Tulum" logo replaced with a text version of the Pentre Bach wordmark (`Wordmark.tsx`).
 - **2026-12-30** — FAQ page from the old site's questions.
 - **2026-12-24** — Static export set up for GCS / S3 hosting; contact form posts to Formspree (endpoint from env, mailto fallback).
