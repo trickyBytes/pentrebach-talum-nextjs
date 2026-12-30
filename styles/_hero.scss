@@ -149,7 +149,11 @@
     // Tablet portrait
     @media (max-width: 767px) {
         grid-template-rows: minmax(0, 1fr) auto;
-        height: calc(100dvh - 8rem);
+        // svh = viewport height with the browser toolbars showing. It stays the same
+        // while scrolling; dvh changed as the address bar hid/showed and made the
+        // page jump. The vh line is a fallback for browsers without svh.
+        height: calc(100vh - 8rem);
+        height: calc(100svh - 8rem);
         min-height: unset;
 
         &__content {
@@ -174,7 +178,8 @@
 
     // Mobile portrait
     @media (max-width: 479px) {
-        height: calc(100dvh - 8rem);
+        height: calc(100vh - 8rem);
+        height: calc(100svh - 8rem);
         min-height: unset;
 
         &__content {
@@ -183,13 +188,20 @@
 
         &__title {
             font-size: 4.6rem;
-            line-height: 4rem;
+            line-height: 5rem; // was 4rem: tighter than the font, so the price overlapped it
+            margin-bottom: 0.8rem;
         }
 
         &__price-row {
             flex-direction: column;
             align-items: flex-start;
             gap: 1rem;
+        }
+
+        // The desktop -0.8rem lift pulled the price into the title on phones
+        &__price,
+        &__currency {
+            top: 0;
         }
 
         &__price {

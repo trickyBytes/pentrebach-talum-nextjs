@@ -136,7 +136,9 @@ $property-bg: #f1f1ed;
     }
 
     @media (max-width: 767px) {
-        min-height: calc(100dvh - 8rem);
+        // svh, not dvh: stays put while the phone's address bar hides/shows (see _hero.scss)
+        min-height: calc(100vh - 8rem);
+        min-height: calc(100svh - 8rem);
     }
 
     @media (max-width: 479px) {

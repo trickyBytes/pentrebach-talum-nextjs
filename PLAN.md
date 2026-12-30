@@ -82,7 +82,9 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 - [ ] CI must `pnpm install` (sharp is a dev dependency) and run `pnpm build`, which makes the images
 - [x] Name is one word, **Pentrebach** (user: Welsh "pentre" village + "bach" small; one word preferred), including the logo. Exception: the contact directions quote the drive sign as 'Pentre Bach Holiday Cottages'. Check what the sign says
 - [ ] Social preview image: needs `metadataBase` (the live domain) and an `openGraph.images` photo
-- [ ] Hero mobile portrait (~412px): content runs off the bottom (see CLAUDE.md "Known issues")
+- [ ] Hero mobile portrait (~412px): content runs off the bottom (see CLAUDE.md "Known issues"). 2026-12-30: fits at 360×740 and 412×860 in headless Chrome after the fixes below; confirm on a real phone
+- [x] Page jumped on phones when scrolling: hero heights used `dvh`, which changes as the address bar hides/shows; now `svh` (homepage and cottage heroes)
+- [x] Homepage hero title and price overlapped at ≤479px
 - [ ] Remove the empty `_sidebar.scss` (and `_homes.scss` if Pricing gets its own partial) and their imports; `_gallery.scss` is now used
 - [x] Intro "Our Properties" learn-more link → `#cottages`
 - [x] Header "Book Now!" → `/book` (Smoobu booking tool, see Phase 3)
@@ -168,6 +170,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `reference/
 ---
 
 ## Log
+- **2026-12-30** — Mobile: hero no longer jumps on scroll (svh), title/price overlap fixed.
 - **2026-12-30** — First deploy to Firebase Hosting: https://pentrebach.web.app
 - **2026-12-30** — Responsive images: WebP widths made at build time, browser picks by screen width and density.
 - **2026-12-30** — Pre-launch tidy: hero card from Popty data, site title/description, experiments out of the build.

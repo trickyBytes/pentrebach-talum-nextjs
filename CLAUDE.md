@@ -68,7 +68,9 @@ See **`PLAN.md`** for the remaining sections, ordered work, and open questions.
   off-screen at the bottom. Multiple attempts with `align-content: end`,
   `grid-template-rows: minmax(0,1fr) auto`, `height: calc(100dvh - 8rem)` — none fully
   solved. Current state uses `grid-template-rows: minmax(0,1fr) auto` at ≤767px with
-  `height: calc(100dvh - 8rem)` and `grid-row: 2` on `__content`. Parked for now.
+  `height: calc(100svh - 8rem)` and `grid-row: 2` on `__content`. Parked for now.
+  - 2026-12-30: switched `dvh` → `svh` (dvh resized the hero as the phone's address bar hid/showed, so the page jumped on scroll) and fixed the title/price overlap at ≤479px. At 360×740 and 412×860 everything now fits; recheck on a real phone before closing this.
+  - Use `svh`, not `dvh`, for any full-screen-height section
 
 ## Nav links (single source of truth)
 Defined once in `Header.tsx` as `navLinks` array, mapped for both desktop nav and mobile
