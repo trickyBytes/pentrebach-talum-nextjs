@@ -3,7 +3,7 @@
  *
  * Facts and price come from the existing site (homepage hero card). Descriptions,
  * captions and the amenities list are drafted from the cottage photos in
- * public/img/popty and should be checked by the owners before going live.
+ * photos/popty and should be checked by the owners before going live.
  */
 
 import { ICONS, type Cottage } from './cottage';

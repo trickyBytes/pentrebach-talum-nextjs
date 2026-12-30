@@ -9,8 +9,14 @@ module.exports = {
     output: 'export',
     // Each page becomes <page>/index.html, which bucket website hosting serves for /<page>/.
     trailingSlash: true,
-    // No image optimisation server on a static host.
-    images: { unoptimized: true },
+    // No image server on a static host: scripts/optimize-images.mjs pre-makes WebP
+    // copies at these widths and app/image-loader.ts points srcset entries at them.
+    images: {
+        loader: 'custom',
+        loaderFile: './app/image-loader.ts',
+        deviceSizes: [640, 828, 1080, 1280, 1600, 2048, 2560],
+        imageSizes: [256, 384],
+    },
     pageExtensions: isDev ? ['dev.tsx', 'tsx', 'ts', 'jsx', 'js'] : ['tsx', 'ts', 'jsx', 'js'],
     sassOptions: {
         includePaths: [path.join(__dirname, 'styles')],

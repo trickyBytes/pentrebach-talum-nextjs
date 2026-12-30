@@ -1,0 +1,417 @@
+{
+  "/img/hero/66a8d6ba4ae614fdfb196d56_main3.jpg": {
+    "base": "/img/opt/hero/66a8d6ba4ae614fdfb196d56_main3",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      1800
+    ],
+    "width": 1800,
+    "height": 1200
+  },
+  "/img/house-grnds/8702441-Stills-exterior03(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior03",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/house-grnds/8702441-Stills-exterior06(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior06",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/house-grnds/8702441-Stills-exterior16(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior16",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/house-grnds/8702441-Stills-exterior19(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior19",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/house-grnds/8702441-Stills-exterior21(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior21",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/house-grnds/8702441-Stills-exterior22(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior22",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/house-grnds/8702441-Stills-exterior23(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior23",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/house-grnds/8702441-Stills-exterior24(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior24",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/house-grnds/8702441-Stills-exterior25(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior25",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/house-grnds/8702441-Stills-exterior27(1).jpg": {
+    "base": "/img/opt/house-grnds/8702441-Stills-exterior27",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/llaethdy/8702441-Stills-interior28(1).jpg": {
+    "base": "/img/opt/llaethdy/8702441-Stills-interior28",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/llaethdy/8702441-Stills-interior29(1).jpg": {
+    "base": "/img/opt/llaethdy/8702441-Stills-interior29",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/llaethdy/8702441-Stills-interior30(1).jpg": {
+    "base": "/img/opt/llaethdy/8702441-Stills-interior30",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/llaethdy/8702441-Stills-interior31(1).jpg": {
+    "base": "/img/opt/llaethdy/8702441-Stills-interior31",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/llaethdy/8702441-Stills-interior32(1).jpg": {
+    "base": "/img/opt/llaethdy/8702441-Stills-interior32",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/llaethdy/8702441-Stills-interior33(1).jpg": {
+    "base": "/img/opt/llaethdy/8702441-Stills-interior33",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/llaethdy/8702441-Stills-interior34(1).jpg": {
+    "base": "/img/opt/llaethdy/8702441-Stills-interior34",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/popty/8702441-Stills-interior35(1).jpg": {
+    "base": "/img/opt/popty/8702441-Stills-interior35",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/popty/8702441-Stills-interior36(1).jpg": {
+    "base": "/img/opt/popty/8702441-Stills-interior36",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/popty/8702441-Stills-interior37(1).jpg": {
+    "base": "/img/opt/popty/8702441-Stills-interior37",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/popty/8702441-Stills-interior38(1).jpg": {
+    "base": "/img/opt/popty/8702441-Stills-interior38",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/popty/8702441-Stills-interior39(1).jpg": {
+    "base": "/img/opt/popty/8702441-Stills-interior39",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/popty/8702441-Stills-interior40(1).jpg": {
+    "base": "/img/opt/popty/8702441-Stills-interior40",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/popty/8702441-Stills-interior41(1).jpg": {
+    "base": "/img/opt/popty/8702441-Stills-interior41",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  },
+  "/img/popty/8702441-Stills-interior42(1).jpg": {
+    "base": "/img/opt/popty/8702441-Stills-interior42",
+    "widths": [
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3300,
+    "height": 2200
+  }
+}

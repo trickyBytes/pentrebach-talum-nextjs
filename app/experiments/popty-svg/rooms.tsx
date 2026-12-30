@@ -1,7 +1,7 @@
 /**
  * Per-room isometric vignettes of Ty Popty, in the style of the template's
  * isometric.png, with finishes and furniture taken from the cottage photos
- * (public/img/popty).
+ * (photos/popty).
  *
  * One room each, front walls removed, two tall back walls, a thick floor slab.
  * Each room is rotated so its most interesting walls become the back walls.

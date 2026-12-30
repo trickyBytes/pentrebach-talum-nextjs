@@ -13,7 +13,8 @@ Welsh coastal property rental site. Main property: **Y Popty** cottage, Eryri (S
 - **Static export** (`output: 'export'` in `next.config.js`): no API routes, server actions, middleware or image optimisation. Anything dynamic (booking, contact form) goes through a third-party service from the browser. `next build` → `out/`
 - Don't run `next build` while `next dev` is running: they share `.next/`
 - Experiment routes live in `app/experiments/*/page.dev.tsx`: served by `next dev` only, never built. Reference files (floor plan, isometric example, standalone HTML drawings) are in `reference/`, not `public/`
-- Dev server runs on **port 3001** (not 3000 — 3000 is taken by something else)
+- Dev server runs on **port 3001** (not 3000 — 3000 is taken by something else): `pnpm dev`
+- **Photos are responsive WebP**: originals in `photos/<dir>/` (committed, not served); `scripts/optimize-images.mjs` (run by `pnpm dev`, `pnpm build`, or `pnpm images`) writes `public/img/opt/` (gitignored) in widths 256–2560 plus `app/image-manifest.json` (committed). The custom loader `app/image-loader.ts` makes `<Image src="/img/popty/…jpg" sizes=…>` list those widths, so the browser picks one for its screen. Always give `<Image>` an accurate `sizes`. New photo: drop it in `photos/`, run `pnpm images`. CSS backgrounds must point at `/img/opt/...-<width>.webp` themselves (see `_hero.scss`)
 
 ## Architecture
 - `body` has className `"container"` — this is the CSS grid root
@@ -73,14 +74,14 @@ Defined once in `Header.tsx` as `navLinks` array, mapped for both desktop nav an
 menu. Footer uses its own `footerLinks` array (adds "Home", omits nothing).
 
 ## Assets
-All images are local in `public/img/`. Downloaded from Webflow CDN. Filenames match CDN
+Photos: see Tech stack (originals in `photos/`). Icons and template images are in `public/img/`, downloaded from the Webflow CDN. Filenames match CDN
 slugs. One rename done: `66a8c4268dad82efb9a0c13e_Logo%20(1).png` →
 `66a8c4268dad82efb9a0c13e_Logo.png` (URL-encoded space caused 404).
 
 ### Key image files
 | File | Used in |
 |------|---------|
-| `66a8d6ba4ae614fdfb196d56_main3.jpg` | Hero background |
+| `photos/hero/66a8d6ba4ae614fdfb196d56_main3.jpg` | Hero background (served as `/img/opt/hero/…-<width>.webp`) |
 | `66a8c7937c866a2d20f76479_nav_logo.png` | Unused (original header logo; header and footer now use the text `Wordmark` component) |
 | `66a8c4268dad82efb9a0c13e_Logo.png` | Unused (template "Tulum" logo; footer now uses the text `Wordmark` component, `styles/_wordmark.scss`) |
 | `66a8c4268dad82efb9a0c0c5_Shade.png` | Intro section background decoration |

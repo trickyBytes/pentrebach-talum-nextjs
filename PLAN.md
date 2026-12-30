@@ -4,7 +4,7 @@ Living plan for recreating https://pentrebach-cottages.webflow.io/ in Next.js.
 Update this file as work progresses: tick boxes, add notes, and keep the
 "Next up" pointer current so any session can pick up where the last left off.
 
-**Next up:** image optimisation (photos are full-size originals), then decide About / Blog scope, then decide About / Blog scope; Pricing / Reviews once real content arrives
+**Next up:** decide About / Blog scope; Pricing / Reviews once real content arrives; hosting, then decide About / Blog scope; Pricing / Reviews once real content arrives
 
 ---
 
@@ -46,7 +46,7 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 - Likely two-column: image collage + text
 
 ### [x] Amenities → built as "The grounds": `app/components/Grounds.tsx`, `styles/_grounds.scss`
-- 3 × 3 checkerboard of grounds photos (`public/img/house-grnds/`) and text tiles (Views, Gardens, Play, Parking) with inline line icons; photos drift inside their tiles on scroll (`ParallaxGroup.tsx` sets `--parallax` -1…1; works in all browsers, off for reduced motion); `id="amenities"` for the Intro link
+- 3 × 3 checkerboard of grounds photos (`photos/house-grnds/`) and text tiles (Views, Gardens, Play, Parking) with inline line icons; photos drift inside their tiles on scroll (`ParallaxGroup.tsx` sets `--parallax` -1…1; works in all browsers, off for reduced motion); `id="amenities"` for the Intro link
 - [ ] Owners to check the tile copy (slides, rounders field and parking are read from the photos and Intro text)
 - Unused photos for later: exterior19 (blue door), 21 (red gate), 22 (conservatory door), 24 (house and drive), 27 (tree-lined lane)
 
@@ -78,7 +78,8 @@ Update this file as work progresses: tick boxes, add notes, and keep the
 - [x] Footer logo → `app/components/Wordmark.tsx` (text wordmark, sharp at any size, takes its colour from the parent)
 - [x] Header logo → `Wordmark` too, same size as the footer (2.6rem, 2.2rem on phones)
 - [x] Homepage hero card now reads Popty's name, price and facts from `app/data/popty.ts` (was template copy: "Mountain View", "Concierge 24 hours")
-- [ ] **Image optimisation** (before launch): `out/` is 61 MB, 58 MB of it photos at full size (1.5–3.7 MB each) because a static export can't resize. Add a build step (e.g. sharp) that writes resized WebP/AVIF in a few widths, and serve them with `srcset`
+- [x] **Image optimisation**: originals moved to `photos/`; `scripts/optimize-images.mjs` (sharp) makes WebP at 256–2560 px, custom loader `app/image-loader.ts` fills `srcset`, hero background picks a width by media query. Measured homepage download: phone (412px @2.6x) 1.6 MB, laptop 1x 0.7 MB, Retina 2 MB (was ~17 MB of originals)
+- [ ] CI must `pnpm install` (sharp is a dev dependency) and run `pnpm build`, which makes the images
 - [x] Name is one word, **Pentrebach** (user: Welsh "pentre" village + "bach" small; one word preferred), including the logo. Exception: the contact directions quote the drive sign as 'Pentre Bach Holiday Cottages'. Check what the sign says
 - [ ] Social preview image: needs `metadataBase` (the live domain) and an `openGraph.images` photo
 - [ ] Hero mobile portrait (~412px): content runs off the bottom (see CLAUDE.md "Known issues")
@@ -140,7 +141,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `reference/
   - URL params: `?view=ground|first|both&labels=0&tops=0&sun=0&cut=1.2`
 - **Per-room vignettes (closest to isometric.png)**: same branch, route `/experiments/popty-rooms`, static export `reference/ty-popty-rooms.html`
   - `rooms.tsx`: one cut-away per room, rotated so windows/fireplace/headboard sit on the two back walls; back walls drawn flat in their own plane (`wallMatrix`)
-  - Finishes from the photos in `public/img/popty/`: whitewash/plaster, brick inglenook + stove, stone patch, checker tiles, carpets/slate/oak floors, floral curtains, sash windows, beams, pictures
+  - Finishes from the photos in `photos/popty/`: whitewash/plaster, brick inglenook + stove, stone patch, checker tiles, carpets/slate/oak floors, floral curtains, sash windows, beams, pictures
   - Per room in the `ROOMS` array: rect, rotation, flooring, walls, curtains, decor, recesses (inglenook/alcove), `wallT`
   - Photo mapping: interior35 (bunks) → Bedroom 1 (NW), interior36 → Bedroom 2, interior42 (fireplace) → Bedroom 3 (SE); confirmed by user
   - Artifact: https://claude.ai/artifact/D7X2QWy4aqiVFPQyREdgfQ (private)
@@ -161,6 +162,7 @@ Geometry for both versions: `tyPoptyPlan.ts`, walls auto-traced from `reference/
 ---
 
 ## Log
+- **2026-12-30** — Responsive images: WebP widths made at build time, browser picks by screen width and density.
 - **2026-12-30** — Pre-launch tidy: hero card from Popty data, site title/description, experiments out of the build.
 - **2026-12-30** — Footer logo: template "Tulum" logo replaced with a text version of the Pentre Bach wordmark (`Wordmark.tsx`).
 - **2026-12-30** — FAQ page from the old site's questions.

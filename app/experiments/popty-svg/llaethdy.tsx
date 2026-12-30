@@ -7,7 +7,7 @@
  *  - Ground floor origin: north-west corner of the conservatory's bounding box, so
  *    the conservatory is z 0–3.14 and the main block starts at z 3.14.
  *  - First floor origin: its own north-west exterior corner.
- * Furniture is placed from the photos in public/img/llaethdy.
+ * Furniture is placed from the photos in photos/llaethdy.
  */
 import { box, type Drawable } from './iso';
 import { Builder, C, armchair, basin, bed, bunk, chair, drawers, lamp, orient, sofa, table, toilet, towels, type Heading } from './scene';

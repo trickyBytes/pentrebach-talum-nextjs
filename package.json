@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/optimize-images.mjs && next dev -p 3001",
+    "build": "node scripts/optimize-images.mjs && next build",
     "start": "next start",
     "lint": "next lint",
-    "compile:sass": "node-sass sass/main.scss css/style.css -w"
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "next": "14.2.5",
@@ -19,11 +19,12 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",
+    "eslint-config-airbnb": "19.0.4",
     "eslint-config-next": "14.2.5",
     "eslint-config-prettier": "^9.1.0",
-    "eslint-config-airbnb": "19.0.4",
     "eslint-plugin-import": "^2.25.3",
     "sass": "^1.77.8",
+    "sharp": "^0.35.6",
     "typescript": "^5"
   }
 }

@@ -5,11 +5,21 @@
     display: grid;
     align-content: end;
     min-height: 75rem;
-    background-image:
-        linear-gradient(to bottom, transparent 33.33%, rgba($color-secondary, 0.75)),
-        url('/img/66a8d6ba4ae614fdfb196d56_main3.jpg');
+    // Photo sized to the screen: WebP copies made by scripts/optimize-images.mjs
+    // from photos/hero/ (the original is 1800px wide, so that's the largest)
+    $hero-gradient: linear-gradient(to bottom, transparent 33.33%, rgba($color-secondary, 0.75));
+    $hero-photo: '/img/opt/hero/66a8d6ba4ae614fdfb196d56_main3';
+    background-image: $hero-gradient, url('#{$hero-photo}-1080.webp');
     background-size: cover;
     background-position: center;
+
+    @media (min-width: 768px), (min-resolution: 2dppx) {
+        background-image: $hero-gradient, url('#{$hero-photo}-1600.webp');
+    }
+
+    @media (min-width: 1280px), (min-width: 768px) and (min-resolution: 2dppx) {
+        background-image: $hero-gradient, url('#{$hero-photo}-1800.webp');
+    }
 
     &__content {
         width: 60%;
