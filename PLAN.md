@@ -4,7 +4,7 @@ Living plan for recreating https://pentrebach-cottages.webflow.io/ in Next.js.
 Update this file as work progresses: tick boxes, add notes, and keep the
 "Next up" pointer current so any session can pick up where the last left off.
 
-**Next up:** custom domain `new.pentrebach.com` on Firebase Hosting (DNS records at the registrar); then decide About / Blog scope, then decide About / Blog scope; Pricing / Reviews once real content arrives
+**Next up:** decide About / Blog scope; Pricing / Reviews once real content arrives. (Custom domain parked: the site lives at https://pentrebach.web.app for now), then decide About / Blog scope; Pricing / Reviews once real content arrives
 
 ---
 
@@ -132,7 +132,7 @@ Template-only pages (style guide, licensing, changelog, instructions, 401/404) a
   - Google Cloud project `pentrebach`; Firebase added 2026-12-30. Use the owner's own Google account for the Firebase CLI, and check gcloud/firebase aren't pointed at an unrelated project
   - Live at https://pentrebach.web.app. Config: `firebase.json` (serves `out/`, trailing slashes, caching: pages revalidate, `/img` 1 week, `/_next/static` 1 year) and `.firebaserc`
   - Deploy: `pnpm release` (build + `firebase-tools deploy` via npx). The script sets `NODE_USE_SYSTEM_CA=1` so Node trusts the OS certificate store (needed on networks that inspect HTTPS; harmless elsewhere)
-- [ ] Custom domain: add `new.pentrebach.com` in Firebase console → Hosting → Add custom domain, put its DNS records in GoDaddy (registrar and DNS for pentrebach.com, nameservers ns07/ns08.domaincontrol.com); later move `pentrebach.com` and `www` (both currently point at the old site's server)
+- [ ] **Parked (user, 2026-12-30)** Custom domain: add `new.pentrebach.com` in Firebase console → Hosting → Add custom domain, put its DNS records in GoDaddy (registrar and DNS for pentrebach.com, nameservers ns07/ns08.domaincontrol.com); later move `pentrebach.com` and `www` (both currently point at the old site's server)
 - [ ] CI deploy (GitHub Action `FirebaseExtended/action-hosting-deploy` with a service account), optional
 - [x] Search engines blocked until launch: every page has `noindex, nofollow` (`app/layout.tsx`). **At launch:** build with `NEXT_PUBLIC_ALLOW_INDEXING=true` (e.g. in the release script) to remove it
 
